@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FinTrack MY</title>
+<meta name="claude:search" content="FinTrack MY is a personal expense tracker and budget planner in English and Bahasa Melayu. Record spending and income in ringgit, set category budgets and savings goals, track bills and view charts and reports. Mobile-first money manager.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#151834;--mute:#6b7092;--line:#e7e9f3;--brand:#4f46e5;--brand2:#7c3aed;--in:#0f9f6e;--out:#e0455e;--warn:#d98c00;--soft:#eef0ff;--shadow:0 6px 22px rgba(35,39,90,.07);color-scheme:light}
+[data-theme=dark]{--bg:#0d0f1c;--card:#171a2e;--ink:#eef0ff;--mute:#9aa0c3;--line:#282c48;--brand:#8b83ff;--brand2:#b08cff;--in:#35d29b;--out:#ff7187;--warn:#ffc247;--soft:#22264a;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+#app{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}header h1{font-size:20px;letter-spacing:-.02em;flex:1}header small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.04em}
+.ib{width:40px;height:40px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:18px;flex:none}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow);min-width:0}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}.hero .m{color:#ddd9ff}.hero b.big{font-size:34px;letter-spacing:-.03em;display:block;margin:2px 0 12px;overflow-wrap:anywhere}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g2>*,.g3>*{min-width:0}
+.g2>.card,.g3>.card{margin:0;padding:12px}.g2,.g3{margin-bottom:12px}.hero .g2{margin:0}
+.stat span{display:block;font-size:12px;color:var(--mute)}.stat b{font-size:16px;overflow-wrap:anywhere}.g3 .stat b{font-size:14px}.hero .stat span{color:#ddd9ff}
+.m{color:var(--mute);font-size:12.5px}.in{color:var(--in)}.out{color:var(--out)}.warn{color:var(--warn)}
+h2{font-size:15px;margin:18px 2px 10px;display:flex;justify-content:space-between;align-items:center}h2 button{font-size:13px;color:var(--brand);font-weight:600}h3{font-size:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;width:100%;text-align:left}.row+.row{border-top:1px solid var(--line)}.row .grow{flex:1;min-width:0}.row .grow>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row b.amt{white-space:nowrap;font-size:14px}
+.ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:none;background:var(--soft)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--in);transition:width .5s}.bar i.y{background:var(--warn)}.bar i.r{background:var(--out)}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--brand);white-space:nowrap}.pill.g{color:var(--in)}.pill.y{color:var(--warn)}.pill.r{color:var(--out)}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;text-align:center}.btn.s{background:var(--soft);color:var(--brand)}.btn.d{background:transparent;color:var(--out)}.btn:disabled{opacity:.5}
+.btns{display:flex;gap:8px;margin-top:10px}.btns>*{flex:1}.sm{padding:9px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.chips button{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);font-size:13px;font-weight:600;color:var(--mute)}.chips button.on{background:var(--brand);color:#fff}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);outline:0;font-size:16px}input:focus,select:focus,textarea:focus{border-color:var(--brand)}input[type=color]{height:46px;padding:4px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.sheet>button[type=submit]{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 8px var(--bg)}
+.amtin{font-size:30px!important;font-weight:800;text-align:center}
+.check{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cats button{padding:8px 2px;border-radius:14px;border:2px solid transparent;font-size:10px;line-height:1.2;min-width:0;overflow-wrap:anywhere}.cats button i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}.cats button.on{border-color:var(--brand);background:var(--soft)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:110px;font-size:10.5px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav button.on{color:var(--brand)}
+#fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:32px;box-shadow:0 10px 24px rgba(79,70,229,.45);z-index:6}
+.ov{position:fixed;inset:0;background:rgba(8,10,25,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.view{animation:fade .22s}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.sh b{font-size:17px}
+.err{color:var(--out);font-size:13px;font-weight:600;margin-top:8px;min-height:1em}
+#toasts{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;right:16px;z-index:40;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}.toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;max-width:460px;animation:fade .2s}
+.empty{text-align:center;padding:22px 10px;color:var(--mute)}.empty i{font-style:normal;font-size:34px;display:block;margin-bottom:6px}.empty .btn{margin-top:12px}
+.chart{width:100%;overflow-x:auto}.chart svg{display:block}.chart text{fill:var(--mute);font-size:10px}.chart [data-tip]{cursor:pointer}.tip{font-size:12.5px;font-weight:700;min-height:19px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.donut{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.donut ul{list-style:none;flex:1;min-width:150px;font-size:13px}.donut li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.donut li i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 0;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;place-items:center;padding:24px;text-align:center}
+#lock input{font-size:28px;letter-spacing:.4em;text-align:center;margin:14px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main id="app"><p class="empty">Loading…</p></main><nav></nav><button id="fab" data-a="add" aria-label="Add transaction">+</button><div id="toasts" aria-live="polite"></div>
+<noscript>FinTrack MY needs JavaScript.</noscript>
+<script>window.FINTRACK_PWA=true;
+"use strict";
+/* core: state, storage, money, dates, calculations */
+const KEY = 'fintrackmy.v1';
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = (en, ms) => S.settings.lang === 'ms' ? ms : en;
+
+const EXP = [['food','Food & Drinks','Makanan & Minuman','🍜','#f97316'],['transport','Transportation','Pengangkutan','🚌','#0ea5e9'],['petrol','Petrol','Petrol','⛽','#eab308'],['shopping','Shopping','Membeli-belah','🛍️','#ec4899'],['fun','Entertainment','Hiburan','🎬','#8b5cf6'],['bills','Bills & Utilities','Bil & Utiliti','💡','#14b8a6'],['edu','Education','Pendidikan','📚','#3b82f6'],['care','Personal Care','Penjagaan Diri','🧴','#d946ef'],['health','Health','Kesihatan','💊','#ef4444'],['family','Family','Keluarga','👨‍👩‍👧','#84cc16'],['gifts','Dating & Gifts','Temu Janji & Hadiah','🎁','#f43f5e'],['subs','Subscription','Langganan','🔁','#6366f1'],['emergency','Emergency','Kecemasan','🚨','#dc2626'],['other','Other','Lain-lain','📦','#64748b']];
+const INC = [['salary','Salary','Gaji','💼','#10b981'],['parttime','Part-time income','Kerja sambilan','🕒','#06b6d4'],['tiktok','TikTok Affiliate','TikTok Affiliate','🎵','#db2777'],['commission','Commission','Komisen','🤝','#f59e0b'],['allowance','Allowance','Elaun','💵','#22c55e'],['bonus','Bonus','Bonus','✨','#a855f7'],['freelance','Freelance','Freelance','💻','#2563eb'],['otherin','Other income','Pendapatan lain','💰','#64748b']];
+const METHODS = [['cash','Cash','Tunai'],['debit','Debit card','Kad debit'],['credit','Credit card','Kad kredit'],['transfer','Online transfer','Pindahan dalam talian'],['qr','DuitNow QR','DuitNow QR'],['ewallet','eWallet','eWallet'],['other','Other','Lain-lain']];
+const WALLET_ICONS = {cash:'💵', bank:'🏦', ewallet:'📱'};
+
+function defaults() {
+  const cats = EXP.map(a => ({id:a[0], en:a[1], ms:a[2], icon:a[3], color:a[4], type:'expense'}))
+    .concat(INC.map(a => ({id:a[0], en:a[1], ms:a[2], icon:a[3], color:a[4], type:'income'})));
+  const wallets = [['cash','Cash','cash'],['maybank','Maybank','bank'],['cimb','CIMB','bank'],['tng',"Touch 'n Go eWallet",'ewallet'],['boost','Boost','ewallet'],['grab','GrabPay','ewallet']]
+    .map(a => ({id:a[0], name:a[1], type:a[2], opening:0}));
+  return {v:1, updated:0,
+    settings:{lang:'en', theme:'auto', currency:'RM', dateFmt:'DD/MM/YYYY', tz:'Asia/Kuala_Lumpur', hide:false, reminders:true, remindDays:3, daily:false, budgetTotal:0, pin:null, bio:null, cloud:false, lastBackup:0, lastWallet:'cash', onboarded:false},
+    wallets, cats, tx:[], budgets:{}, goals:[], bills:[], recurring:[], notified:{}};
+}
+let S = defaults();
+let storageOK = true;
+
+/* validate anything that comes from storage, a backup file or the cloud */
+function sanitize(d) {
+  if (!d || d.v !== 1 || !Array.isArray(d.tx) || !Array.isArray(d.wallets) || !Array.isArray(d.cats)) throw new Error('bad data');
+  const base = defaults(), int = n => Number.isFinite(n) ? Math.round(n) : 0, id = v => String(v ?? '').replace(/[^\w-]/g, '').slice(0, 40);
+  const str = (v, n = 200) => String(v ?? '').slice(0, n), date = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '2000-01-01';
+  const out = {...base, updated:int(d.updated), settings:{...base.settings, ...(d.settings || {})}, notified:{...(d.notified || {})}};
+  const st = out.settings, pick = (k, list) => { if (!list.includes(st[k])) st[k] = base.settings[k]; };
+  pick('lang', ['en','ms']); pick('theme', ['auto','light','dark']); pick('currency', ['RM','SGD','USD','EUR','GBP','IDR','THB','BND']); pick('dateFmt', ['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD']);
+  st.tz = /^[\w/+-]{1,40}$/.test(st.tz) ? st.tz : base.settings.tz;
+  st.budgetTotal = int(st.budgetTotal); st.remindDays = int(st.remindDays); st.lastBackup = int(st.lastBackup); st.lastWallet = id(st.lastWallet);
+  out.wallets = d.wallets.map(w => ({id:id(w.id), name:str(w.name, 40), type:WALLET_ICONS[w.type] ? w.type : 'bank', opening:int(w.opening)})).filter(w => w.id);
+  out.cats = d.cats.map(c => ({id:id(c.id), en:str(c.en, 40), ms:str(c.ms, 40), icon:str(c.icon, 8) || '📦', color:/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#64748b', type:c.type === 'income' ? 'income' : 'expense'})).filter(c => c.id);
+  const txn = t => ({id:id(t.id), type:['income','transfer'].includes(t.type) ? t.type : 'expense', name:str(t.name, 80), amt:Math.abs(int(t.amt)), date:date(t.date), time:/^\d{2}:\d{2}$/.test(t.time) ? t.time : '00:00', cat:id(t.cat), wallet:id(t.wallet), to:id(t.to), method:id(t.method), note:str(t.note, 500), receipt:id(t.receipt), recurId:id(t.recurId), billId:id(t.billId), created:int(t.created)});
+  out.tx = d.tx.map(txn).filter(t => t.id);
+  out.budgets = Object.fromEntries(Object.entries(d.budgets || {}).map(([k, v]) => [id(k), int(v)]).filter(e => e[1] > 0));
+  out.goals = (d.goals || []).map(g => ({id:id(g.id), name:str(g.name, 60), target:int(g.target), date:date(g.date), history:(g.history || []).map(h => ({id:id(h.id), amt:int(h.amt), date:date(h.date), note:str(h.note, 120), wallet:id(h.wallet)}))}));
+  out.bills = (d.bills || []).map(b => ({id:id(b.id), name:str(b.name, 60), type:id(b.type), amt:int(b.amt), start:date(b.start), repeat:b.repeat === 'once' ? 'once' : 'monthly', months:int(b.months), wallet:id(b.wallet), cat:id(b.cat), paid:Object.fromEntries(Object.entries(b.paid || {}).map(([k, v]) => [str(k, 7), id(v)]))}));
+  out.recurring = (d.recurring || []).map(r => ({id:id(r.id), freq:['daily','weekly','monthly','yearly'].includes(r.freq) ? r.freq : 'monthly', anchor:date(r.anchor), n:Math.max(1, int(r.n)), tpl:(({type, amt, time, cat, name, wallet, to, method, note}) => ({type, amt, time, cat, name, wallet, to, method, note}))(txn(r.tpl || {}))}));
+  return out;
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) S = sanitize(JSON.parse(raw));
+  } catch (e) {
+    storageOK = false;
+    try { const raw = localStorage.getItem(KEY); if (raw) { localStorage.setItem(KEY + '.damaged', raw); storageOK = true; } } catch (_) {}
+  }
+  try { localStorage.setItem(KEY + '.t', '1'); localStorage.removeItem(KEY + '.t'); } catch (e) { storageOK = false; }
+}
+function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; }
+  catch (e) { storageOK = false; toast(L('Could not save! Export a backup now.', 'Gagal simpan! Eksport backup sekarang.')); }
+  if (typeof cloudPush === 'function') cloudPush();
+}
+/* receipts live in IndexedDB so photos don't fill localStorage */
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('fintrackmy', 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function rcpt(op, key, val) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('r', op === 'get' ? 'readonly' : 'readwrite'), st = tx.objectStore('r');
+    const rq = op === 'get' ? st.get(key) : op === 'put' ? st.put(val, key) : op === 'clear' ? st.clear() : st.delete(key);
+    tx.oncomplete = () => res(rq.result); tx.onerror = () => rej(tx.error);
+  });
+}
+
+/* money is always integer sen */
+function parseAmt(v) {
+  const s = String(v).replace(/,/g, '').trim();
+  if (!/^-?(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(s)) return NaN;
+  const n = Math.round(parseFloat(s) * 100);
+  return Math.abs(n) > 1e13 ? NaN : n;
+}
+const num = c => (Math.abs(c) / 100).toLocaleString('en-MY', {minimumFractionDigits:2, maximumFractionDigits:2});
+const plain = c => (c / 100).toFixed(2);
+const rm = c => (c < 0 ? '-' : '') + S.settings.currency + ' ' + num(c);
+const money = c => S.settings.hide ? S.settings.currency + ' ••••' : rm(c);
+const short = c => S.settings.hide ? '••' : Math.abs(c) >= 1e5 ? (c / 1e5).toFixed(1) + 'k' : Math.round(c / 100).toString();
+
+/* dates are 'YYYY-MM-DD' strings in the chosen time zone */
+function nowParts() {
+  let p;
+  try { p = new Intl.DateTimeFormat('en-CA', {timeZone:S.settings.tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()); }
+  catch (e) { p = new Intl.DateTimeFormat('en-CA', {year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()); }
+  const g = t => p.find(x => x.type === t).value;
+  return {date:`${g('year')}-${g('month')}-${g('day')}`, time:`${g('hour')}:${g('minute')}`};
+}
+const today = () => nowParts().date;
+const toD = s => new Date(s + 'T00:00:00Z');
+const iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = toD(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((toD(b) - toD(a)) / 864e5);
+const monthDays = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate();
+const addMonths = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)); return iso(d).slice(0, 7); };
+const dayInMonth = (m, day) => m + '-' + String(Math.min(day, monthDays(m))).padStart(2, '0');
+const weekStart = s => addDays(s, -((toD(s).getUTCDay() + 6) % 7));
+function fmtDate(s) {
+  const [y, m, d] = s.split('-');
+  return S.settings.dateFmt === 'MM/DD/YYYY' ? `${m}/${d}/${y}` : S.settings.dateFmt === 'YYYY-MM-DD' ? s : `${d}/${m}/${y}`;
+}
+const monthName = (m, long) => new Intl.DateTimeFormat(S.settings.lang === 'ms' ? 'ms-MY' : 'en-MY', {month:long ? 'long' : 'short', year:long ? 'numeric' : undefined, timeZone:'UTC'}).format(toD(m + '-01'));
+
+/* lookups */
+const catOf = id => S.cats.find(c => c.id === id) || {id:'', en:'Uncategorised', ms:'Tiada kategori', icon:'❔', color:'#64748b'};
+const cname = c => L(c.en, c.ms || c.en);
+const walletOf = id => S.wallets.find(w => w.id === id) || {id:'', name:L('Removed account', 'Akaun dibuang'), type:'bank'};
+
+/* calculations */
+const sum = (a, f = t => t.amt) => a.reduce((s, x) => s + f(x), 0);
+const between = (type, a, b) => S.tx.filter(t => t.type === type && t.date >= a && t.date <= b);
+const spent = (a, b, cat) => sum(between('expense', a, b).filter(t => !cat || t.cat === cat));
+const earned = (a, b) => sum(between('income', a, b));
+const monthRange = m => [m + '-01', dayInMonth(m, 31)];
+function balances() {
+  const b = Object.fromEntries(S.wallets.map(w => [w.id, w.opening]));
+  const add = (w, v) => { if (w in b) b[w] += v; };
+  const now = today();
+  for (const t of S.tx) {
+    if (t.date > now) continue; /* future-dated entries don't move today's balance */
+    if (t.type === 'income') add(t.wallet, t.amt);
+    else if (t.type === 'expense') add(t.wallet, -t.amt);
+    else { add(t.wallet, -t.amt); add(t.to, t.amt); }
+  }
+  for (const g of S.goals) for (const h of g.history) if (h.wallet) add(h.wallet, -h.amt);
+  return b;
+}
+const totalBalance = () => sum(Object.values(balances()), v => v);
+const saved = g => sum(g.history, h => h.amt);
+const totalSaved = () => sum(S.goals, saved);
+function budgetRows(m) {
+  const [a, b] = monthRange(m);
+  return S.cats.filter(c => c.type === 'expense' && S.budgets[c.id]).map(c => {
+    const limit = S.budgets[c.id], used = spent(a, b, c.id);
+    return {cat:c, limit, used, left:limit - used, pct:Math.floor(used * 100 / limit)};
+  });
+}
+function overallBudget(m) {
+  const rows = budgetRows(m), [a, b] = monthRange(m);
+  const limit = S.settings.budgetTotal || sum(rows, r => r.limit);
+  const used = S.settings.budgetTotal ? spent(a, b) : sum(rows, r => r.used);
+  return {limit, used, left:limit - used, pct:limit ? Math.floor(used * 100 / limit) : 0};
+}
+const level = p => p >= 100 ? 'r' : p >= 80 ? 'y' : 'g';
+function goalPlan(g) {
+  const cur = saved(g), left = Math.max(0, g.target - cur), days = diffDays(today(), g.date);
+  const d = Math.max(1, days);
+  return {cur, left, days, pct:Math.min(100, Math.floor(cur * 100 / g.target)),
+    daily:Math.ceil(left / d), weekly:Math.ceil(left / Math.max(1, d / 7)), monthly:Math.ceil(left / Math.max(1, d / 30.4375))};
+}
+/* average saved per month over the last 90 days; null until 14 days of history */
+function saveRate(g) {
+  const now = today(), recent = g.history.filter(h => h.date > addDays(now, -90) && h.date <= now);
+  if (!recent.length) return null;
+  const first = recent.reduce((m, h) => h.date < m ? h.date : m, now), span = diffDays(first, now) + 1;
+  if (span < 14) return null;
+  const r = sum(recent, h => h.amt) / span * 30.4375;
+  return r > 0 ? r : null;
+}
+
+/* recurring transactions */
+function occurrence(r, k) {
+  if (r.freq === 'daily') return addDays(r.anchor, k);
+  if (r.freq === 'weekly') return addDays(r.anchor, 7 * k);
+  return dayInMonth(addMonths(r.anchor.slice(0, 7), r.freq === 'yearly' ? 12 * k : k), +r.anchor.slice(8));
+}
+function runRecurring() {
+  const now = today(); let made = 0;
+  for (const r of S.recurring) {
+    for (let guard = 0; guard < 1000; guard++) {
+      const d = occurrence(r, r.n);
+      if (d > now) break;
+      S.tx.push({...r.tpl, id:uid(), date:d, recurId:r.id, receipt:'', billId:'', created:Date.now()});
+      r.n++; made++;
+    }
+  }
+  return made;
+}
+
+/* bills */
+function billDue(b, m) {
+  const first = b.start.slice(0, 7);
+  if (m < first) return null;
+  if (b.repeat === 'once' && m !== first) return null;
+  if (b.months && m >= addMonths(first, b.months)) return null;
+  return dayInMonth(m, +b.start.slice(8));
+}
+function billList() {
+  const now = today(), cur = now.slice(0, 7), out = [];
+  for (const b of S.bills) {
+    let m = b.start.slice(0, 7), shown = false;
+    const add = (mm, due) => { const paid = !!b.paid[mm]; out.push({bill:b, month:mm, due, paid, days:diffDays(now, due), status:paid ? 'paid' : due < now ? 'overdue' : 'due'}); };
+    for (let i = 0; i < 600 && m <= cur; i++, m = addMonths(m, 1)) {
+      const due = billDue(b, m);
+      if (due && (m === cur || !b.paid[m])) { add(m, due); shown = true; }
+    }
+    if (!shown && m > cur) { const nm = b.start.slice(0, 7) > cur ? b.start.slice(0, 7) : m; const due = billDue(b, nm); if (due) add(nm, due); }
+  }
+  return out.sort((a, b) => a.paid - b.paid || a.due.localeCompare(b.due));
+}
+const upcomingBills = () => billList().filter(x => !x.paid && x.days <= S.settings.remindDays);
+
+/* insights: only statements that follow from recorded data */
+function insights() {
+  const out = [], now = today(), m = now.slice(0, 7), day = +now.slice(8), pm = addMonths(m, -1);
+  const [a] = monthRange(m), pa = pm + '-01', pb = dayInMonth(pm, day);
+  const add = (icon, text, tip) => out.push({icon, text, tip});
+  const hadPrev = between('expense', pa, pb).length > 0;
+  if (hadPrev) {
+    S.cats.filter(c => c.type === 'expense').map(c => ({c, cur:spent(a, now, c.id), prev:spent(pa, pb, c.id)}))
+      .filter(x => x.prev > 0 && Math.abs(x.cur - x.prev) >= 2000).sort((x, y) => Math.abs(y.cur - y.prev) - Math.abs(x.cur - x.prev)).slice(0, 3)
+      .forEach(x => {
+        const d = x.cur - x.prev, p = Math.round(Math.abs(d) * 100 / x.prev), up = d > 0;
+        add(up ? '📈' : '📉', L(`You spent ${rm(Math.abs(d))} ${up ? 'more' : 'less'} on ${cname(x.c)} than in the same days last month (${up ? '+' : '-'}${p}%).`, `Anda belanja ${rm(Math.abs(d))} ${up ? 'lebih' : 'kurang'} untuk ${cname(x.c)} berbanding tempoh sama bulan lepas (${up ? '+' : '-'}${p}%).`),
+          up ? L(`Try a weekly cap of about ${rm(Math.round(x.prev / day * 7))} to get back to last month's pace.`, `Cuba had mingguan sekitar ${rm(Math.round(x.prev / day * 7))} untuk kembali ke kadar bulan lepas.`) : '');
+      });
+  }
+  budgetRows(m).filter(r => r.pct >= 80).forEach(r => add(r.pct >= 100 ? '🚫' : '⚠️',
+    L(`You have used ${r.pct}% of your monthly ${cname(r.cat)} budget.`, `Anda telah guna ${r.pct}% bajet bulanan ${cname(r.cat)}.`),
+    r.left > 0 ? L(`${rm(r.left)} left: about ${rm(Math.floor(r.left / (monthDays(m) - day + 1)))} a day.`, `Baki ${rm(r.left)}: lebih kurang ${rm(Math.floor(r.left / (monthDays(m) - day + 1)))} sehari.`) : L(`Over by ${rm(-r.left)}. Pause non-essential spending here until next month.`, `Lebih ${rm(-r.left)}. Tangguhkan perbelanjaan tak penting sehingga bulan depan.`)));
+  const month = between('expense', a, now), total = sum(month);
+  if (month.length >= 5) {
+    const top = S.cats.map(c => ({c, v:sum(month.filter(t => t.cat === c.id))})).sort((x, y) => y.v - x.v)[0];
+    if (top.v) add(top.c.icon, L(`${cname(top.c)} is your biggest category this month: ${rm(top.v)} (${Math.round(top.v * 100 / total)}%).`, `${cname(top.c)} ialah kategori terbesar bulan ini: ${rm(top.v)} (${Math.round(top.v * 100 / total)}%).`), L(`Trimming it by 10% would keep ${rm(Math.round(top.v / 10))}.`, `Kurangkan 10% untuk jimat ${rm(Math.round(top.v / 10))}.`));
+    const small = month.filter(t => t.amt <= 1500);
+    if (small.length >= 8) add('☕', L(`${small.length} small purchases (${rm(1500)} or less) add up to ${rm(sum(small))} this month.`, `${small.length} belian kecil (${rm(1500)} ke bawah) berjumlah ${rm(sum(small))} bulan ini.`), L('Pick one habit to skip a few days a week.', 'Pilih satu tabiat untuk dikurangkan beberapa hari seminggu.'));
+  }
+  const inc = earned(a, now);
+  if (inc > 0 && total > inc) add('🔻', L(`Spending is ${rm(total - inc)} higher than recorded income this month.`, `Perbelanjaan melebihi pendapatan direkod sebanyak ${rm(total - inc)} bulan ini.`), L('Check that all income is recorded, then delay non-essentials.', 'Pastikan semua pendapatan direkod, kemudian tangguhkan yang tak perlu.'));
+  const subs = sum(month.filter(t => t.cat === 'subs'));
+  if (subs > 0) add('🔁', L(`Subscriptions cost ${rm(subs)} so far this month.`, `Langganan setakat bulan ini ${rm(subs)}.`), L('Cancel any you have not used in the last 30 days.', 'Batalkan yang tak digunakan 30 hari lepas.'));
+  S.goals.forEach(g => {
+    const p = goalPlan(g), r = saveRate(g);
+    if (p.left && r) { const n = Math.ceil(p.left / r); add('🎯', L(`At your current savings rate, you may reach "${g.name}" in about ${n} month${n > 1 ? 's' : ''}.`, `Pada kadar simpanan semasa, "${g.name}" mungkin dicapai dalam kira-kira ${n} bulan.`), n * 30.4375 > p.days ? L(`To make ${fmtDate(g.date)}, save ${rm(p.monthly)} a month.`, `Untuk capai pada ${fmtDate(g.date)}, simpan ${rm(p.monthly)} sebulan.`) : L('You are on track.', 'Anda di landasan yang betul.')); }
+  });
+  return S.settings.hide ? out.map(x => ({...x, text:maskMoney(x.text), tip:maskMoney(x.tip)})) : out;
+}
+const maskMoney = s => String(s).split(S.settings.currency + ' ').map((p, i) => i ? p.replace(/^[\d,]+\.\d\d/, '••••') : p).join(S.settings.currency + ' ');
+
+/* small dependency-free SVG charts; tap a mark to see its value */
+function barChart(labels, series, names) {
+  const max = Math.max(1, ...series.flatMap(s => s.values));
+  if (!series.some(s => s.values.some(v => v))) return `<p class="empty">${L('No data for this period', 'Tiada data untuk tempoh ini')}</p>`;
+  const n = labels.length, k = series.length, bw = k > 1 ? 9 : 14, gw = Math.max(k * bw + 10, Math.floor(300 / n)), W = n * gw, H = 130;
+  let s = `<svg width="${W}" height="${H + 18}" viewBox="0 0 ${W} ${H + 18}">`;
+  labels.forEach((lb, i) => {
+    series.forEach((sr, j) => {
+      const v = sr.values[i], h = v ? Math.max(3, v / max * (H - 14)) : 0, x = i * gw + (gw - k * bw) / 2 + j * bw;
+      const tip = `${names ? names[i] : lb} · ${k > 1 ? sr.name + ' ' : ''}${money(v)}`;
+      s += `<g data-tip="${esc(tip)}"><rect x="${x}" y="0" width="${bw}" height="${H}" fill="transparent"/><rect x="${x + 1}" y="${H - h}" width="${bw - 2}" height="${h}" rx="3" fill="${sr.color}"/></g>`;
+    });
+    s += `<text x="${i * gw + gw / 2}" y="${H + 13}" text-anchor="middle">${esc(lb)}</text>`;
+  });
+  return `<div class="tip">${L('Highest', 'Tertinggi')}: ${money(max)}</div><div class="chart">${s}</svg></div>` +
+    (k > 1 ? `<div class="legend">${series.map(x => `<span><i style="background:${x.color}"></i>${x.name}</span>`).join('')}</div>` : '');
+}
+function lineChart(points) {
+  if (!points.length) return `<p class="empty">${L('No savings history yet', 'Belum ada sejarah simpanan')}</p>`;
+  const W = 320, H = 120, max = Math.max(1, ...points.map(p => p.v));
+  const xy = points.map((p, i) => [points.length === 1 ? W / 2 : 8 + i * (W - 16) / (points.length - 1), H - 8 - Math.max(0, p.v) / max * (H - 20)]);
+  const line = xy.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+  return `<div class="tip">${fmtDate(points.at(-1).d)} · ${money(points.at(-1).v)}</div><div class="chart"><svg width="100%" viewBox="0 0 ${W} ${H}">
+  <polygon points="${xy[0][0]},${H} ${line} ${xy.at(-1)[0]},${H}" fill="#7c3aed" opacity=".14"/><polyline points="${line}" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+  ${xy.map((p, i) => `<g data-tip="${esc(fmtDate(points[i].d) + ' · ' + money(points[i].v))}"><circle cx="${p[0]}" cy="${p[1]}" r="12" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#7c3aed"/></g>`).join('')}</svg></div>`;
+}
+function donut(rows) {
+  const total = sum(rows, r => r.v);
+  if (!total) return `<p class="empty">${L('No expenses for this period', 'Tiada perbelanjaan untuk tempoh ini')}</p>`;
+  let off = 25;
+  const arcs = rows.map(r => { const p = r.v / total * 100; const a = `<circle data-tip="${esc(cname(r.c) + ' · ' + money(r.v) + ' · ' + Math.round(p) + '%')}" r="15.915" cx="21" cy="21" fill="none" stroke="${r.c.color}" stroke-width="6" stroke-dasharray="${p} ${100 - p}" stroke-dashoffset="${off}"/>`; off = (off - p + 100) % 100; return a; }).join('');
+  return `<div class="tip">${L('Total', 'Jumlah')}: ${money(total)}</div><div class="donut"><div class="chart" style="width:130px;margin:auto"><svg width="130" viewBox="0 0 42 42">${arcs}</svg></div><ul>${rows.map(r => `<li><span><i style="background:${r.c.color}"></i>${esc(cname(r.c))}</span><b>${Math.round(r.v / total * 100)}%</b></li>`).join('')}</ul></div>`;
+}
+const byCategory = (a, b) => S.cats.concat([catOf('')]).filter(c => c.type !== 'income')
+  .map(c => ({c, v:sum(between('expense', a, b).filter(t => c.id ? t.cat === c.id : !S.cats.some(x => x.id === t.cat)))})).filter(r => r.v).sort((x, y) => y.v - x.v);
+
+/* one function per screen */
+const UI = {tab:'home', q:'', fType:'all', fCat:'', fWallet:'', fFrom:'', fTo:'', limit:60, month:'', range:'month', from:'', to:''};
+const empty = (icon, text, act, label) => `<div class="empty"><i>${icon}</i>${text}${act ? `<button class="btn s" data-a="${act}">${label}</button>` : ''}</div>`;
+const bar = p => `<div class="bar"><i class="${level(p) === 'g' ? '' : level(p)}" style="width:${Math.min(100, p)}%"></i></div>`;
+const stat = (label, val, cls = '') => `<div class="card stat"><span>${label}</span><b class="${cls}">${val}</b></div>`;
+const h2 = (t, act, label) => `<h2>${t}${act ? `<button data-a="${act}">${label}</button>` : ''}</h2>`;
+
+function txRow(t) {
+  const c = catOf(t.cat), tr = t.type === 'transfer';
+  return `<button class="row" data-a="tx" data-id="${t.id}"><span class="ico" style="background:${tr ? 'var(--soft)' : c.color + '22'}">${tr ? '↔️' : esc(c.icon)}</span>
+  <span class="grow"><div><b>${esc(t.name)}</b>${t.receipt ? ' 📎' : ''}${t.recurId ? ' 🔁' : ''}</div><div class="m">${fmtDate(t.date)} ${t.time} · ${esc(tr ? walletOf(t.wallet).name + ' → ' + walletOf(t.to).name : cname(c) + ' · ' + walletOf(t.wallet).name)}</div></span>
+  <b class="amt ${t.type === 'income' ? 'in' : tr ? '' : 'out'}">${t.type === 'income' ? '+' : tr ? '' : '−'}${money(t.amt)}</b></button>`;
+}
+const sorted = a => [...a].sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time) || y.created - x.created);
+
+function vHome() {
+  const now = today(), m = now.slice(0, 7), [a, b] = monthRange(m), inc = earned(a, b), exp = spent(a, b), ob = overallBudget(m), bals = balances();
+  const days = [...Array(7)].map((_, i) => addDays(now, i - 6));
+  const wd = d => new Intl.DateTimeFormat(S.settings.lang === 'ms' ? 'ms-MY' : 'en-MY', {weekday:'short', timeZone:'UTC'}).format(toD(d));
+  const due = upcomingBills(), al = budgetRows(m).filter(r => r.pct >= 80), ins = insights();
+  let h = '';
+  if (!storageOK) h += `<div class="card out">⚠️ ${L('This browser is blocking storage, so data will be lost when you close the app. Turn off private mode or use Chrome.', 'Pelayar ini menyekat storan, data akan hilang bila ditutup. Matikan mod peribadi atau guna Chrome.')}</div>`;
+  if (!S.settings.onboarded) h += `<div class="card"><b>👋 ${L('Welcome! Start in 2 steps', 'Selamat datang! Mula dalam 2 langkah')}</b><p class="m">${L('1. Enter what is in your accounts now. 2. Tap + to record spending.', '1. Masukkan baki akaun sekarang. 2. Tekan + untuk rekod belanja.')}</p><div class="btns"><button class="btn sm" data-a="wallets">${L('Set balances', 'Tetapkan baki')}</button><button class="btn s sm" data-a="dismiss">${L('Got it', 'Faham')}</button></div></div>`;
+  h += `<div class="card hero"><span class="m">${L('Total available balance', 'Jumlah baki tersedia')}</span><b class="big">${money(totalBalance())}</b>
+  <div class="g2"><div class="stat"><span>↓ ${L('Income this month', 'Pendapatan bulan ini')}</span><b>${money(inc)}</b></div><div class="stat"><span>↑ ${L('Expenses this month', 'Belanja bulan ini')}</span><b>${money(exp)}</b></div></div></div>`;
+  h += `<div class="g3">${stat(L('Today', 'Hari ini'), money(spent(now, now)))}${stat(L('This week', 'Minggu ini'), money(spent(weekStart(now), addDays(weekStart(now), 6))))}${stat(L('This month', 'Bulan ini'), money(exp))}</div>`;
+  h += `<div class="g3">${stat(L('Budget left', 'Baki bajet'), ob.limit ? money(ob.left) : '—', ob.left < 0 ? 'out' : '')}${stat(L('Savings', 'Simpanan'), money(totalSaved()), 'in')}${stat(L('Net this month', 'Bersih bulan ini'), money(inc - exp), inc - exp < 0 ? 'out' : '')}</div>`;
+  if (ob.limit) h += `<div class="card"><div class="row" style="padding:0"><span class="grow m">${L('Monthly budget used', 'Bajet bulanan digunakan')}</span><span class="pill ${level(ob.pct)}">${ob.pct}%</span></div>${bar(ob.pct)}</div>`;
+  if (S.settings.reminders && (due.length || al.length)) h += `<div class="card">${al.map(r => `<button class="row" data-a="tab" data-id="budget"><span class="ico">${r.pct >= 100 ? '🚫' : '⚠️'}</span><span class="grow"><div><b>${esc(cname(r.cat))}</b></div><div class="m">${r.pct}% ${L('of budget used', 'bajet digunakan')}</div></span></button>`).join('')}${due.map(x => `<button class="row" data-a="bills"><span class="ico">🔔</span><span class="grow"><div><b>${esc(x.bill.name)}</b></div><div class="m ${x.days < 0 ? 'out' : ''}">${dueText(x)}</div></span><b class="amt">${money(x.bill.amt)}</b></button>`).join('')}</div>`;
+  if (S.settings.daily && !S.tx.some(t => t.date === now)) h += `<div class="card">✏️ ${L("Nothing recorded today yet. Spent anything?", 'Belum ada rekod hari ini. Ada belanja?')}</div>`;
+  h += h2(L('Accounts', 'Akaun'), 'wallets', L('Manage', 'Urus')) + `<div class="chips">${S.wallets.map(w => `<div class="card stat" style="flex:none;margin:0;min-width:130px"><span>${WALLET_ICONS[w.type]} ${esc(w.name)}</span><b class="${bals[w.id] < 0 ? 'out' : ''}">${money(bals[w.id])}</b></div>`).join('')}</div>`;
+  h += h2(L('Last 7 days', '7 hari lepas')) + `<div class="card">${barChart(days.map(wd), [{values:days.map(d => spent(d, d)), color:'#6366f1'}], days.map(fmtDate))}</div>`;
+  h += h2(L('Spending by category', 'Belanja ikut kategori')) + `<div class="card">${donut(byCategory(a, b))}</div>`;
+  h += h2(L('Smart insights', 'Analisis pintar')) + `<div class="card">${ins.length ? ins.slice(0, 3).map(insRow).join('') : empty('💡', L('Insights appear once you have recorded enough spending.', 'Analisis muncul selepas rekod belanja mencukupi.'))}</div>`;
+  const rec = sorted(S.tx.filter(t => t.date <= now)).slice(0, 5);
+  h += h2(L('Recent transactions', 'Transaksi terkini'), S.tx.length ? 'alltx' : '', L('See all', 'Lihat semua')) + `<div class="card">${rec.length ? rec.map(txRow).join('') : empty('🧾', L('No transactions yet', 'Belum ada transaksi'), 'add', L('Add your first one', 'Tambah yang pertama'))}</div>`;
+  return h;
+}
+const insRow = x => `<div class="row"><span class="ico">${esc(x.icon)}</span><span style="flex:1"><b style="font-size:13.5px">${esc(x.text)}</b><div class="m">${esc(x.tip)}</div></span></div>`;
+const dueText = x => x.paid ? L('Paid', 'Dibayar') + ' · ' + fmtDate(x.due) : x.days < 0 ? L(`Overdue ${-x.days} day(s)`, `Lewat ${-x.days} hari`) + ' · ' + fmtDate(x.due) : x.days === 0 ? L('Due today', 'Perlu dibayar hari ini') : L(`Due in ${x.days} day(s)`, `Dalam ${x.days} hari`) + ' · ' + fmtDate(x.due);
+
+function filtered() {
+  const q = UI.q.trim().toLowerCase();
+  return sorted(S.tx.filter(t => (UI.fType === 'all' || t.type === UI.fType) && (!UI.fCat || t.cat === UI.fCat) && (!UI.fWallet || t.wallet === UI.fWallet || t.to === UI.fWallet)
+    && (!UI.fFrom || t.date >= UI.fFrom) && (!UI.fTo || t.date <= UI.fTo)
+    && (!q || [t.name, t.note, cname(catOf(t.cat)), walletOf(t.wallet).name, plain(t.amt)].join(' ').toLowerCase().includes(q))));
+}
+function txList() {
+  const list = filtered();
+  if (!S.tx.length) return `<div class="card">${empty('🧾', L('No transactions yet', 'Belum ada transaksi'), 'add', L('Add transaction', 'Tambah transaksi'))}</div>`;
+  if (!list.length) return `<div class="card">${empty('🔍', L('Nothing matches your filters', 'Tiada padanan'), 'clearf', L('Clear filters', 'Kosongkan tapisan'))}</div>`;
+  return `<p class="m" style="margin:0 4px 8px">${list.length} ${L('records', 'rekod')} · <span class="in">+${money(sum(list.filter(t => t.type === 'income')))}</span> · <span class="out">−${money(sum(list.filter(t => t.type === 'expense')))}</span></p>
+  <div class="card">${list.slice(0, UI.limit).map(txRow).join('')}</div>${list.length > UI.limit ? `<button class="btn s" data-a="more">${L('Show more', 'Lagi')}</button>` : ''}`;
+}
+const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
+function vTx() {
+  return `<input id="q" type="search" placeholder="${L('Search name, note, amount…', 'Cari nama, nota, jumlah…')}" aria-label="Search" value="${esc(UI.q)}" style="margin-bottom:10px">
+  <div class="chips">${[['all', L('All', 'Semua')], ['expense', L('Expenses', 'Belanja')], ['income', L('Income', 'Pendapatan')], ['transfer', L('Transfers', 'Pindahan')]].map(([v, l]) => `<button data-a="ftype" data-id="${v}" class="${UI.fType === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="g2" style="gap:8px"><select data-f="fCat" aria-label="Category">${opts([['', L('All categories', 'Semua kategori')], ...S.cats.map(c => [c.id, c.icon + ' ' + cname(c)])], UI.fCat)}</select><select data-f="fWallet" aria-label="Account">${opts([['', L('All accounts', 'Semua akaun')], ...S.wallets.map(w => [w.id, w.name])], UI.fWallet)}</select>
+  <div><label>${L('From', 'Dari')}</label><input type="date" data-f="fFrom" value="${UI.fFrom}"></div><div><label>${L('To', 'Hingga')}</label><input type="date" data-f="fTo" value="${UI.fTo}"></div></div>
+  <div id="txlist">${txList()}</div>`;
+}
+const monthNav = () => `<div class="card row" style="padding:8px"><button class="ib" data-a="month" data-id="-1" aria-label="Previous month">‹</button><b class="grow" style="text-align:center">${monthName(UI.month, true)}</b><button class="ib" data-a="month" data-id="1" aria-label="Next month">›</button></div>`;
+function vBudget() {
+  const rows = budgetRows(UI.month), ob = overallBudget(UI.month);
+  const status = p => p > 100 ? L('Exceeded', 'Melebihi') : p >= 100 ? L('Limit reached', 'Capai had') : p >= 80 ? L('Near limit', 'Hampir had') : L('Within budget', 'Dalam bajet');
+  let h = monthNav();
+  h += `<div class="card"><div class="g3" style="margin:0"><div class="stat"><span>${L('Allocated', 'Diperuntukkan')}</span><b>${money(ob.limit)}</b></div><div class="stat"><span>${L('Spent', 'Dibelanja')}</span><b>${money(ob.used)}</b></div><div class="stat"><span>${L('Remaining', 'Baki')}</span><b class="${ob.left < 0 ? 'out' : ''}">${money(ob.left)}</b></div></div>${ob.limit ? bar(ob.pct) + `<span class="pill ${level(ob.pct)}">${ob.pct}% · ${status(ob.pct)}</span>` : ''}
+  <button class="btn s sm" data-a="total" style="margin-top:10px">${S.settings.budgetTotal ? L('Edit overall monthly limit', 'Ubah had bulanan keseluruhan') : L('Set overall monthly limit (optional)', 'Tetapkan had bulanan keseluruhan (pilihan)')}</button></div>`;
+  h += h2(L('Category budgets', 'Bajet kategori'), 'budget', L('+ Add', '+ Tambah'));
+  h += rows.length ? rows.map(r => `<button class="card" data-a="budget" data-id="${r.cat.id}" style="width:100%;text-align:left;display:block"><div class="row" style="padding:0"><span class="ico" style="background:${r.cat.color}22">${esc(r.cat.icon)}</span><span class="grow"><div><b>${esc(cname(r.cat))}</b></div><div class="m">${money(r.used)} / ${money(r.limit)}</div></span><span class="pill ${level(r.pct)}">${r.pct}%</span></div>${bar(r.pct)}<div class="row m" style="padding:0"><span class="grow ${level(r.pct) === 'r' ? 'out' : level(r.pct) === 'y' ? 'warn' : 'in'}">● ${status(r.pct)}</span><span>${r.left < 0 ? L('Over', 'Lebih') + ' ' + money(-r.left) : L('Left', 'Baki') + ' ' + money(r.left)}</span></div></button>`).join('')
+    : `<div class="card">${empty('🎛️', L('Set a monthly limit per category to track it here.', 'Tetapkan had bulanan setiap kategori.'), 'budget', L('Create a budget', 'Cipta bajet'))}</div>`;
+  h += h2(L('Bills & recurring payments', 'Bil & bayaran berulang'), 'bills', L('Manage', 'Urus'));
+  const bl = billList().slice(0, 4);
+  h += `<div class="card">${bl.length ? bl.map(billRow).join('') : empty('📅', L('No bills yet', 'Belum ada bil'), 'bill', L('Add a bill', 'Tambah bil'))}</div>`;
+  return h;
+}
+const billRow = x => `<div class="row"><button class="grow" style="text-align:left" data-a="bill" data-id="${x.bill.id}"><div><b>${esc(x.bill.name)}</b> <span class="m">${money(x.bill.amt)}</span></div><div class="m ${x.status === 'overdue' ? 'out' : ''}">${dueText(x)}</div></button><button class="pill ${x.paid ? 'g' : x.status === 'overdue' ? 'r' : ''}" data-a="pay" data-id="${x.bill.id}|${x.month}">${x.paid ? '✓ ' + L('Paid', 'Dibayar') : L('Mark paid', 'Tanda dibayar')}</button></div>`;
+function vSave() {
+  if (!S.goals.length) return `<div class="card">${empty('🐷', L('Set a target and watch it grow.', 'Tetapkan sasaran simpanan anda.'), 'goal', L('Create savings goal', 'Cipta matlamat'))}</div>`;
+  return `<div class="card hero"><span class="m">${L('Total savings', 'Jumlah simpanan')}</span><b class="big" style="margin:0">${money(totalSaved())}</b></div>` + S.goals.map(g => {
+    const p = goalPlan(g);
+    return `<div class="card"><button class="row" style="padding:0" data-a="goalview" data-id="${g.id}"><span class="ico">🎯</span><span class="grow"><div><b>${esc(g.name)}</b></div><div class="m">${L('Target date', 'Tarikh sasaran')}: ${fmtDate(g.date)}</div></span><span class="pill g">${p.pct}%</span></button>
+    <div class="bar"><i style="width:${p.pct}%"></i></div><div class="row m" style="padding:0"><span class="grow">${money(p.cur)} / ${money(g.target)}</span><span>${L('Remaining', 'Baki')} ${money(p.left)}</span></div>
+    ${!p.left ? `<p class="in"><b>🎉 ${L('Goal reached!', 'Matlamat tercapai!')}</b></p>` : p.days <= 0 ? `<p class="warn m">${L('Target date has arrived. Edit the goal to set a new date.', 'Tarikh sasaran sudah tiba. Ubah tarikh.')}</p>` : `<p class="m" style="margin-top:6px">${L('Suggested', 'Cadangan')}: <b>${money(p.daily)}</b>/${L('day', 'hari')} · <b>${money(p.weekly)}</b>/${L('week', 'minggu')} · <b>${money(p.monthly)}</b>/${L('month', 'bulan')}</p>`}
+    <div class="btns"><button class="btn sm" data-a="contrib" data-id="${g.id}|1">+ ${L('Add', 'Tambah')}</button><button class="btn s sm" data-a="contrib" data-id="${g.id}|-1">− ${L('Withdraw', 'Keluarkan')}</button></div></div>`;
+  }).join('') + `<button class="btn s" data-a="goal">+ ${L('New goal', 'Matlamat baharu')}</button>`;
+}
+function reportRange() {
+  const now = today(), m = now.slice(0, 7);
+  if (UI.range === 'last') return monthRange(addMonths(m, -1));
+  if (UI.range === '3m') return [addMonths(m, -2) + '-01', monthRange(m)[1]];
+  if (UI.range === 'year') return [now.slice(0, 4) + '-01-01', now.slice(0, 4) + '-12-31'];
+  if (UI.range === 'custom' && UI.from && UI.to) return UI.from <= UI.to ? [UI.from, UI.to] : [UI.to, UI.from];
+  return monthRange(m);
+}
+function reportData() {
+  const [a, b] = reportRange(), now = today(), inc = earned(a, b), exp = spent(a, b), cats = byCategory(a, b);
+  const end = b < now ? b : now, elapsed = a <= end ? diffDays(a, end) + 1 : 0;
+  const len = diffDays(a, end < a ? a : end) + 1;
+  let pa, pb;
+  if (UI.range === 'month' || UI.range === 'last') { const pm = addMonths(a.slice(0, 7), -1); pa = pm + '-01'; pb = UI.range === 'month' ? dayInMonth(pm, +now.slice(8)) : monthRange(pm)[1]; }
+  else { pb = addDays(a, -1); pa = addDays(pb, 1 - len); }
+  return {a, b, inc, exp, cats, avg:elapsed ? Math.round(spent(a, end) / elapsed) : 0, prev:spent(pa, pb), pa, pb, cur:spent(a, end)};
+}
+function vReports() {
+  const r = reportData(), {a, b} = r, red = '#f43f5e', green = '#10b981';
+  let h = `<div class="chips">${[['month', L('This month', 'Bulan ini')], ['last', L('Last month', 'Bulan lepas')], ['3m', L('3 months', '3 bulan')], ['year', L('This year', 'Tahun ini')], ['custom', L('Custom', 'Pilih')]].map(([v, l]) => `<button data-a="range" data-id="${v}" class="${UI.range === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  if (UI.range === 'custom') h += `<div class="g2"><div><label>${L('From', 'Dari')}</label><input type="date" data-f="from" value="${UI.from || a}"></div><div><label>${L('To', 'Hingga')}</label><input type="date" data-f="to" value="${UI.to || b}"></div></div>`;
+  h += `<p class="m" style="margin:0 4px 8px">${fmtDate(a)} – ${fmtDate(b)}</p><div class="g3">${stat(L('Income', 'Pendapatan'), money(r.inc), 'in')}${stat(L('Expenses', 'Belanja'), money(r.exp), 'out')}${stat(L('Net', 'Bersih'), money(r.inc - r.exp), r.inc < r.exp ? 'out' : '')}</div>`;
+  const change = r.prev ? Math.round((r.cur - r.prev) * 100 / r.prev) : null;
+  h += `<div class="g3">${stat(L('Top category', 'Tertinggi'), r.cats[0] ? esc(cname(r.cats[0].c)) : '—')}${stat(L('Daily average', 'Purata sehari'), money(r.avg))}${stat(L('Trend', 'Trend'), change === null ? '—' : (change > 0 ? '▲ ' : change < 0 ? '▼ ' : '') + Math.abs(change) + '%', change > 0 ? 'out' : 'in')}</div>`;
+  if (change !== null) h += `<p class="m" style="margin:-4px 4px 8px">${L('Trend compares with', 'Trend dibanding')} ${fmtDate(r.pa)} – ${fmtDate(r.pb)}</p>`;
+  const span = diffDays(a, b) + 1, dEnd = b > today() && a <= today() ? today() : b;
+  const days = [...Array(Math.min(62, Math.max(1, diffDays(a, dEnd) + 1)))].map((_, i) => addDays(dEnd, -i)).reverse();
+  h += h2(L('Daily spending', 'Belanja harian') + (span > 62 ? L(' (last 62 days of range)', ' (62 hari terakhir)') : '')) + `<div class="card">${barChart(days.map(d => String(+d.slice(8))), [{values:days.map(d => spent(d, d)), color:'#6366f1'}], days.map(fmtDate))}</div>`;
+  const weeks = []; for (let w = weekStart(a); w <= b && weeks.length < 110; w = addDays(w, 7)) weeks.push(w);
+  const wk = weeks.slice(-53), lo = w => w < a ? a : w, hi = w => addDays(w, 6) > b ? b : addDays(w, 6);
+  h += h2(L('Weekly spending', 'Belanja mingguan')) + `<div class="card">${barChart(wk.map(w => w.slice(8) + '/' + w.slice(5, 7)), [{values:wk.map(w => spent(lo(w), hi(w))), color:'#8b5cf6'}], wk.map(w => fmtDate(lo(w)) + '–' + fmtDate(hi(w))))}</div>`;
+  const ms = [...Array(6)].map((_, i) => addMonths(b.slice(0, 7) > today().slice(0, 7) ? today().slice(0, 7) : b.slice(0, 7), i - 5));
+  h += h2(L('Monthly spending', 'Belanja bulanan')) + `<div class="card">${barChart(ms.map(m => monthName(m)), [{values:ms.map(m => spent(...monthRange(m))), color:'#0ea5e9'}], ms.map(m => monthName(m, true)))}</div>`;
+  h += h2(L('Income vs expenses', 'Pendapatan lwn belanja')) + `<div class="card">${barChart(ms.map(m => monthName(m)), [{name:L('Income', 'Pendapatan'), values:ms.map(m => earned(...monthRange(m))), color:green}, {name:L('Expenses', 'Belanja'), values:ms.map(m => spent(...monthRange(m))), color:red}], ms.map(m => monthName(m, true)))}</div>`;
+  h += h2(L('Category breakdown', 'Pecahan kategori')) + `<div class="card">${donut(r.cats)}${r.cats.length ? `<table style="margin-top:10px">${r.cats.map(x => `<tr><td>${esc(x.c.icon + ' ' + cname(x.c))}</td><td>${money(x.v)}</td></tr>`).join('')}</table>` : ''}</div>`;
+  const yr = b.slice(0, 4), ym = [...Array(12)].map((_, i) => yr + '-' + String(i + 1).padStart(2, '0'));
+  h += h2(L('Yearly overview', 'Ringkasan tahunan') + ' ' + yr) + `<div class="card">${barChart(ym.map(m => monthName(m)), [{name:L('Income', 'Pendapatan'), values:ym.map(m => earned(...monthRange(m))), color:green}, {name:L('Expenses', 'Belanja'), values:ym.map(m => spent(...monthRange(m))), color:red}], ym.map(m => monthName(m, true)))}<p class="m">${L('Year total', 'Jumlah tahun')}: <span class="in">+${money(earned(yr + '-01-01', yr + '-12-31'))}</span> · <span class="out">−${money(spent(yr + '-01-01', yr + '-12-31'))}</span></p></div>`;
+  h += h2(L('Month to month', 'Bulan ke bulan')) + `<div class="card"><table><tr><th>${L('Month', 'Bulan')}</th><th>${L('Income', 'Masuk')}</th><th>${L('Spent', 'Keluar')}</th><th>${L('Change', 'Beza')}</th></tr>${ms.map(m => { const v = spent(...monthRange(m)), p = spent(...monthRange(addMonths(m, -1))), c = p ? Math.round((v - p) * 100 / p) : null; return `<tr><td>${monthName(m)} ${m.slice(2, 4)}</td><td>${money(earned(...monthRange(m)))}</td><td>${money(v)}</td><td class="${c > 0 ? 'out' : 'in'}">${c === null ? '—' : (c > 0 ? '+' : '') + c + '%'}</td></tr>`; }).join('')}</table></div>`;
+  let run = 0; const byDay = {};
+  S.goals.forEach(g => g.history.forEach(x => byDay[x.date] = (byDay[x.date] || 0) + x.amt));
+  h += h2(L('Savings growth', 'Pertumbuhan simpanan')) + `<div class="card">${lineChart(Object.keys(byDay).sort().map(d => ({d, v:run += byDay[d]})))}</div>`;
+  const ins = insights();
+  h += h2(L('Smart insights', 'Analisis pintar')) + `<div class="card">${ins.length ? ins.map(insRow).join('') : empty('💡', L('Not enough data yet.', 'Data belum mencukupi.'))}</div>`;
+  h += `<div class="btns"><button class="btn" data-a="pdf">${L('Export PDF', 'Eksport PDF')}</button><button class="btn s" data-a="csvr">${L('Export CSV', 'Eksport CSV')}</button></div>`;
+  return h;
+}
+
+/* files: CSV, PDF, backup, calendar, optional private cloud copy */
+let downloads, cloud;
+async function saveFile(filename, data, type) {
+  const blob = new Blob([data], {type});
+  if (window.claude?.use) {
+    downloads = downloads || await window.claude.use('downloads');
+    if (downloads) {
+      try { await downloads.save({filename, data:blob}); return true; }
+      catch (e) { toast(L('File was not saved.', 'Fail tidak disimpan.')); return false; }
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return true;
+}
+const CSV_HEAD = ['Date','Time','Type','Name','Amount','Category','Account','ToAccount','Method','Notes','ID'];
+const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCSV = list => '\ufeff' + [CSV_HEAD, ...list.map(t => [t.date, t.time, t.type, t.name, plain(t.amt), t.type === 'transfer' ? '' : catOf(t.cat).en, walletOf(t.wallet).name, t.to ? walletOf(t.to).name : '', t.method, t.note, t.id])].map(r => r.map(cell).join(',')).join('\r\n');
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = text.replace(/^\ufeff/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function normDate(s) {
+  let m = s.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), y, mo, d;
+  if (m) [, y, mo, d] = m;
+  else if ((m = s.trim().match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))) { [, d, mo, y] = m; if (S.settings.dateFmt === 'MM/DD/YYYY') [d, mo] = [mo, d]; }
+  else return null;
+  const out = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return !isNaN(toD(out)) && iso(toD(out)) === out ? out : null;
+}
+function importCSV(text) {
+  const rows = parseCSV(text), head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  const col = n => head.indexOf(n.toLowerCase());
+  if (col('date') < 0 || col('amount') < 0) throw new Error(L('CSV needs at least Date and Amount columns.', 'CSV perlu lajur Date dan Amount.'));
+  let added = 0, dup = 0, bad = 0;
+  const key = t => [t.type, t.date, t.time, t.amt, t.name.toLowerCase(), t.wallet, t.to].join('|');
+  const ids = new Set(S.tx.map(t => t.id)), keys = new Set(S.tx.map(key));
+  const get = (r, n) => { const v = (r[col(n)] ?? '').trim(); return /^'[=+\-@]/.test(v) ? v.slice(1) : v; };
+  const wallet = name => { if (!name) return S.wallets[0].id; let w = S.wallets.find(w => w.name.toLowerCase() === name.toLowerCase()); if (!w) S.wallets.push(w = {id:uid(), name:name.slice(0, 40), type:'bank', opening:0}); return w.id; };
+  for (const r of rows) {
+    const date = normDate(get(r, 'date')), raw = parseAmt(get(r, 'amount').replace(/^(RM|MYR)\s*/i, ''));
+    let type = get(r, 'type').toLowerCase();
+    if (!['expense','income','transfer'].includes(type)) type = 'expense';
+    const amt = Math.abs(raw), toName = get(r, 'toaccount');
+    if (!date || !amt || (type === 'transfer' && !toName)) { bad++; continue; }
+    const w = wallet(get(r, 'account')), to = type === 'transfer' ? wallet(toName) : '';
+    let cat = '';
+    if (type !== 'transfer') {
+      const n = get(r, 'category');
+      let c = S.cats.find(c => c.type === type && [c.en, c.ms].some(x => x && x.toLowerCase() === n.toLowerCase()));
+      if (!c && n) S.cats.push(c = {id:uid(), en:n.slice(0, 40), ms:'', icon:'🏷️', color:'#64748b', type});
+      cat = c ? c.id : type === 'income' ? 'otherin' : 'other';
+    }
+    const time = get(r, 'time').match(/^(\d{1,2}):(\d{2})/);
+    const t = {id:uid(), type, date, time:time ? time[1].padStart(2, '0') + ':' + time[2] : '00:00', amt, name:(get(r, 'name') || (type === 'transfer' ? 'Transfer' : catOf(cat).en)).slice(0, 80), cat, wallet:w, to, method:get(r, 'method'), note:get(r, 'notes'), receipt:'', recurId:'', billId:'', created:Date.now()};
+    const oid = get(r, 'id').replace(/[^\w-]/g, '');
+    if ((oid && ids.has(oid)) || keys.has(key(t))) { dup++; continue; }
+    if (oid) t.id = oid;
+    S.tx.push(t); ids.add(t.id); added++;
+  }
+  return {added, dup, bad};
+}
+/* minimal PDF writer: Helvetica text, A4, paginated */
+function makePDF(lines) {
+  const clean = s => String(s).replace(/[–—]/g, '-').replace(/−/g, '-').replace(/→/g, '>').replace(/•/g, '*').replace(/[^\x20-\x7e\xa0-\xff]/g, '?').replace(/[\\()]/g, '\\$&');
+  const pages = []; let ops = '', y = 800;
+  const flush = () => { if (ops) pages.push(ops); ops = ''; y = 800; };
+  for (const ln of lines) {
+    const size = ln.size || 10, h = size * 1.55;
+    if (y - h < 40) flush();
+    y -= h;
+    for (const [x, text] of ln.cells) ops += `BT /F${ln.bold ? 2 : 1} ${size} Tf ${x} ${y.toFixed(1)} Td (${clean(text)}) Tj ET\n`;
+  }
+  flush();
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${pages.map((_, i) => `${5 + i * 2} 0 R`).join(' ')}] /Count ${pages.length} >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  pages.forEach((p, i) => objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`, `<< /Length ${p.length} >>\nstream\n${p}endstream`));
+  let out = '%PDF-1.4\n'; const off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return Uint8Array.from(out, c => c.charCodeAt(0) & 255);
+}
+function exportPDF() {
+  const r = reportData(), list = sorted(S.tx.filter(t => t.date >= r.a && t.date <= r.b));
+  const one = (t, size, bold) => ({size, bold, cells:[[40, t]]});
+  const pair = (k, v) => ({cells:[[40, k], [260, v]]});
+  const lines = [one('FinTrack MY', 20, true), one(`${L('Financial report', 'Laporan kewangan')}  ${fmtDate(r.a)} - ${fmtDate(r.b)}`, 11), one(' ', 8),
+    pair(L('Income', 'Pendapatan'), rm(r.inc)), pair(L('Expenses', 'Belanja'), rm(r.exp)), pair(L('Net income', 'Pendapatan bersih'), rm(r.inc - r.exp)), pair(L('Average daily spending', 'Purata belanja sehari'), rm(r.avg)),
+    pair(L('Total balance today', 'Jumlah baki hari ini'), rm(totalBalance())), pair(L('Total savings', 'Jumlah simpanan'), rm(totalSaved())), one(' ', 8), one(L('Spending by category', 'Belanja ikut kategori'), 13, true),
+    ...r.cats.map(x => pair(cname(x.c), `${rm(x.v)}  (${Math.round(x.v * 100 / r.exp)}%)`)), one(' ', 8), one(L('Transactions', 'Transaksi') + ` (${list.length})`, 13, true),
+    {bold:true, cells:[[40, L('Date', 'Tarikh')], [110, L('Name', 'Nama')], [290, L('Category', 'Kategori')], [420, L('Type', 'Jenis')], [490, rm(0).split(' ')[0]]]},
+    ...list.map(t => ({size:9, cells:[[40, fmtDate(t.date)], [110, t.name.slice(0, 34)], [290, t.type === 'transfer' ? (walletOf(t.wallet).name + ' > ' + walletOf(t.to).name).slice(0, 26) : cname(catOf(t.cat)).slice(0, 26)], [420, t.type === 'income' ? L('Income', 'Masuk') : t.type === 'expense' ? L('Expense', 'Keluar') : L('Transfer', 'Pindah')], [490, num(t.amt)]]}))];
+  return saveFile(`fintrack-report-${r.a}-to-${r.b}.pdf`, makePDF(lines), 'application/pdf');
+}
+async function exportBackup() {
+  const receipts = {};
+  for (const t of S.tx) if (t.receipt) { try { const v = await rcpt('get', t.receipt); if (v) receipts[t.receipt] = v; } catch (e) {} }
+  const data = {...S, settings:{...S.settings, pin:null, bio:null, cloud:false}};
+  if (await saveFile(`fintrack-backup-${today()}.json`, JSON.stringify({app:'FinTrackMY', data, receipts}), 'application/json')) { S.settings.lastBackup = Date.now(); save(); render(); if ($('#sheet')?.dataset.settings) settingsView(); }
+}
+async function restoreBackup(text) {
+  const j = JSON.parse(text);
+  if (j.app !== 'FinTrackMY') throw new Error(L('This is not a FinTrack MY backup.', 'Ini bukan fail backup FinTrack MY.'));
+  const d = sanitize(j.data);
+  if (!await ask(L(`Replace ALL current data with this backup (${d.tx.length} transactions)?`, `Ganti SEMUA data semasa dengan backup ini (${d.tx.length} transaksi)?`), L('Restore', 'Pulihkan'))) return false;
+  const keep = {pin:S.settings.pin, bio:S.settings.bio, cloud:S.settings.cloud};
+  S = d; Object.assign(S.settings, keep);
+  try { await rcpt('clear'); for (const [k, v] of Object.entries(j.receipts || {})) if (/^data:image\//.test(v)) await rcpt('put', k, v); } catch (e) {}
+  save(); return true;
+}
+function billsICS() {
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const ev = S.bills.map(b => {
+    const d = b.start.replace(/-/g, ''), day = +b.start.slice(8);
+    const rule = b.repeat === 'monthly' ? `RRULE:FREQ=MONTHLY${day > 28 ? ';BYMONTHDAY=' + [...Array(day - 27)].map((_, i) => 28 + i).join(',') + ';BYSETPOS=-1' : ''}${b.months ? ';COUNT=' + b.months : ''}\r\n` : '';
+    const title = `${b.name} (${rm(b.amt)})`.replace(/[\\;,]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+    return `BEGIN:VEVENT\r\nUID:${b.id}@fintrackmy\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d}\r\n${rule}SUMMARY:${title}\r\nBEGIN:VALARM\r\nTRIGGER:-P${Math.max(0, S.settings.remindDays)}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${title}\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+  }).join('');
+  return saveFile('fintrack-bills.ics', `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//FinTrackMY//EN\r\n${ev}END:VCALENDAR\r\n`, 'text/calendar');
+}
+/* opt-in copy in the signed-in user's private area (only inside the hosted Claude page) */
+async function cloudRef() {
+  if (!window.claude?.use) return null;
+  if (cloud !== undefined) return cloud;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const id = db && user ? await user.id() : null;
+  return cloud = id ? {db, col:`data/users/${id}`} : null;
+}
+let pushTimer, pushing = Promise.resolve();
+function cloudPush() {
+  if (!S.settings.cloud) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => pushing = pushing.then(async () => {
+    try {
+      const r = await cloudRef(); if (!r) return;
+      const json = JSON.stringify({...S, settings:{...S.settings, pin:null, bio:null}}), slot = 's' + S.updated, size = 60000, n = Math.ceil(json.length / size);
+      const old = (await r.db.doc(`${r.col}/meta`).get()).data();
+      if (!S.tx.length && old?.count) return; /* never replace a good copy with an empty one */
+      for (let i = 0; i < n; i++) await r.db.doc(`${r.col}/${slot}-${i}`).set({part:json.slice(i * size, (i + 1) * size)});
+      await r.db.doc(`${r.col}/meta`).set({slot, n, updated:S.updated, count:S.tx.length});
+      if (old && old.slot !== slot) for (let i = 0; i < old.n; i++) await r.db.doc(`${r.col}/${old.slot}-${i}`).delete();
+    } catch (e) { toast(L('Cloud copy failed; data is still on this phone.', 'Salinan awan gagal; data masih ada di telefon.')); }
+  }), 2500);
+}
+async function cloudPull() {
+  const r = await cloudRef(); if (!r) return null;
+  const meta = (await r.db.doc(`${r.col}/meta`).get()).data(); if (!meta) return null;
+  let json = '';
+  for (let i = 0; i < meta.n; i++) json += (await r.db.doc(`${r.col}/${meta.slot}-${i}`).get()).data().part;
+  return sanitize(JSON.parse(json));
+}
+
+/* forms, actions, lock, startup */
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#toasts').append(t); setTimeout(() => t.remove(), 3800); }
+function sheet(title, body, onSubmit) {
+  closeSheet();
+  const o = document.createElement('div'); o.className = 'ov'; o.id = 'sheet';
+  o.innerHTML = `<form class="sheet" novalidate role="dialog" aria-modal="true"><div class="sh"><b>${title}</b><button type="button" class="ib" data-a="close" aria-label="Close">✕</button></div>${body}<p class="err" role="alert"></p></form>`;
+  document.body.append(o);
+  const f = o.firstChild; let busy = false;
+  f.onsubmit = async e => {
+    e.preventDefault(); if (busy || !onSubmit) return; busy = true;
+    try { const msg = await onSubmit(f.elements, f); if (msg) f.querySelector('.err').textContent = msg; }
+    catch (err) { f.querySelector('.err').textContent = err.message || String(err); }
+    finally { busy = false; }
+  };
+  o.onclick = e => { if (e.target === o) closeSheet(); };
+  return f;
+}
+const closeSheet = () => $('#sheet')?.remove();
+function ask(text, yes) {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'ov'; o.style.zIndex = 35;
+    o.innerHTML = `<div class="sheet" role="alertdialog"><p style="font-weight:600">${esc(text)}</p><div class="btns"><button class="btn s">${L('Cancel', 'Batal')}</button><button class="btn">${esc(yes || L('Delete', 'Padam'))}</button></div></div>`;
+    document.body.append(o);
+    const [no, ok] = o.querySelectorAll('button');
+    no.onclick = () => { o.remove(); res(false); }; ok.onclick = () => { o.remove(); res(true); };
+  });
+}
+const field = (label, html) => `<label>${label}${html}</label>`;
+const input = (name, type, value = '', extra = '') => `<input name="${name}" type="${type}" value="${esc(value)}" ${extra}>`;
+const select = (name, list, sel) => `<select name="${name}">${opts(list, sel)}</select>`;
+const amountInput = (name, value, cls = 'amtin') => `<input name="${name}" class="${cls}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${value ? plain(value) : ''}">`;
+const saveBtn = (label) => `<button class="btn" type="submit" style="margin-top:14px">${label || L('Save', 'Simpan')}</button>`;
+const delBtn = () => `<button class="btn d" type="button" id="del">${L('Delete', 'Padam')}</button>`;
+const walletList = () => S.wallets.map(w => [w.id, w.name]);
+const positive = v => { const n = parseAmt(v); return n > 0 ? n : 0; };
+const amtError = () => L('Enter an amount above 0, up to 2 decimals.', 'Masukkan jumlah lebih 0, maksimum 2 perpuluhan.');
+
+function commit(msg) { checkAlerts(); save(); render(); if (msg) toast(msg); }
+function checkAlerts() {
+  if (!S.settings.reminders) return;
+  const m = today().slice(0, 7);
+  for (const r of budgetRows(m)) {
+    const base = `${m}|${r.cat.id}|`;
+    for (const th of [80, 100]) if (r.pct < th) delete S.notified[base + th];
+    const th = r.pct >= 100 ? 100 : r.pct >= 80 ? 80 : 0;
+    if (th && !S.notified[base + th]) {
+      S.notified[base + th] = 1; S.notified[base + 80] = 1;
+      notify(th === 100 ? L(`🚫 ${cname(r.cat)} budget has reached ${r.pct}%`, `🚫 Bajet ${cname(r.cat)} capai ${r.pct}%`) : L(`⚠️ ${cname(r.cat)} budget is at ${r.pct}%`, `⚠️ Bajet ${cname(r.cat)} sudah ${r.pct}%`));
+    }
+  }
+  if (S.settings.budgetTotal) {
+    const o = overallBudget(m), th = o.pct >= 100 ? 100 : o.pct >= 80 ? 80 : 0;
+    for (const x of [80, 100]) if (o.pct < x) delete S.notified[`${m}|all|${x}`];
+    if (th && !S.notified[`${m}|all|${th}`]) { S.notified[`${m}|all|${th}`] = 1; S.notified[`${m}|all|80`] = 1; notify(L(`Monthly budget is at ${o.pct}%`, `Bajet bulanan sudah ${o.pct}%`)); }
+  }
+}
+function notify(msg) {
+  toast(msg);
+  try { if (window.Notification && Notification.permission === 'granted') navigator.serviceWorker?.getRegistration().then(r => r ? r.showNotification('FinTrack MY', {body:msg}) : new Notification('FinTrack MY', {body:msg})).catch(() => {}); } catch (e) {}
+}
+
+/* image -> small JPEG data URL */
+function shrink(file) {
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/')) return rej(new Error(L('Receipt must be an image.', 'Resit mesti gambar.')));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .72)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(L('Could not read that image.', 'Gambar tak boleh dibaca.'))); };
+    img.src = url;
+  });
+}
+
+function txForm(t, kind) {
+  const edit = !!(t && t.id), n = nowParts();
+  let type = t?.type || kind || 'expense';
+  t = t || {};
+  const rule = S.recurring.find(r => r.id === t.recurId);
+  const cats = () => S.cats.filter(c => c.type === type);
+  let cat = t.cat || '';
+  const catGrid = () => cats().map(c => `<button type="button" data-cat="${c.id}" class="${c.id === cat ? 'on' : ''}"><i>${esc(c.icon)}</i>${esc(cname(c))}</button>`).join('');
+  const f = sheet(edit ? L('Edit transaction', 'Ubah transaksi') : L('New transaction', 'Transaksi baharu'),
+    `<div class="chips" id="types">${[['expense', L('Expense', 'Belanja')], ['income', L('Income', 'Pendapatan')], ['transfer', L('Transfer', 'Pindahan')]].map(([v, l]) => `<button type="button" data-type="${v}">${l}</button>`).join('')}</div>
+    ${amountInput('amt', t.amt)}
+    <div id="catwrap"><label>${L('Category', 'Kategori')}</label><div class="cats" id="cats"></div></div>
+    ${field(L('Name (optional)', 'Nama (pilihan)'), input('name', 'text', t.name || '', 'maxlength="80"'))}
+    <div class="g2" style="margin:0"><label><span id="wl"></span>${select('wallet', walletList(), t.wallet || S.settings.lastWallet)}</label><label id="towrap">${L('To account', 'Ke akaun')}${select('to', walletList(), t.to || S.wallets[1]?.id)}</label><label id="mwrap">${L('Payment method', 'Cara bayar')}${select('method', METHODS.map(m => [m[0], L(m[1], m[2])]), t.method || (walletOf(t.wallet || S.settings.lastWallet).type === 'bank' ? 'qr' : walletOf(t.wallet || S.settings.lastWallet).type))}</label></div>
+    <div class="g2" style="margin:0">${field(L('Date', 'Tarikh'), input('date', 'date', t.date || n.date))}${field(L('Time', 'Masa'), input('time', 'time', t.time || n.time))}</div>
+    ${field(L('Notes', 'Nota'), `<textarea name="note" rows="2" maxlength="500">${esc(t.note || '')}</textarea>`)}
+    ${field(L('Receipt photo', 'Gambar resit'), '<input name="file" type="file" accept="image/*">')}<div id="rprev"></div>
+    ${field(L('Repeat', 'Berulang'), select('freq', [['none', L('Does not repeat', 'Tidak berulang')], ['daily', L('Daily', 'Harian')], ['weekly', L('Weekly', 'Mingguan')], ['monthly', L('Monthly', 'Bulanan')], ['yearly', L('Yearly', 'Tahunan')]], rule?.freq || 'none'))}
+    ${saveBtn()}${edit ? `<div class="btns"><button class="btn s" type="button" id="dup">${L('Duplicate', 'Salin')}</button>${delBtn()}</div>` : ''}`,
+    async el => {
+      const amt = positive(el.amt.value);
+      if (!amt) return amtError();
+      if (!el.date.value) return L('Choose a date.', 'Pilih tarikh.');
+      if (type !== 'transfer' && !cat) return L('Pick a category.', 'Pilih kategori.');
+      if (type === 'transfer' && el.wallet.value === el.to.value) return L('Choose two different accounts.', 'Pilih dua akaun berbeza.');
+      const rec = {id:edit ? t.id : uid(), type, amt, date:el.date.value, time:el.time.value || '00:00', cat:type === 'transfer' ? '' : cat,
+        name:el.name.value.trim() || (type === 'transfer' ? L('Transfer', 'Pindahan') : cname(catOf(cat))), wallet:el.wallet.value, to:type === 'transfer' ? el.to.value : '',
+        method:type === 'transfer' ? '' : el.method.value, note:el.note.value.trim(), receipt:edit ? t.receipt || '' : '', recurId:t.recurId || '', billId:edit ? t.billId || '' : '', created:edit ? t.created : Date.now()};
+      const same = S.tx.find(x => x.id !== rec.id && ['type', 'amt', 'date', 'wallet', 'cat', 'to'].every(k => x[k] === rec[k]) && x.name.toLowerCase() === rec.name.toLowerCase() && Math.abs(toMin(x.time) - toMin(rec.time)) <= 2);
+      if (same && !await ask(L('An identical transaction already exists at this time. Save it anyway?', 'Transaksi sama sudah wujud pada masa ini. Simpan juga?'), L('Save anyway', 'Simpan juga'))) return '';
+      if (el.file.files[0]) {
+        const data = await shrink(el.file.files[0]); const key = uid();
+        try { await rcpt('put', key, data); } catch (e) { return L('This browser could not store the receipt. Remove it to save.', 'Resit tak boleh disimpan. Buang gambar untuk simpan.'); }
+        rec.receipt = key;
+      } else if (removeReceipt) rec.receipt = '';
+      const freq = el.freq.value, tpl = {type:rec.type, amt, time:rec.time, cat:rec.cat, name:rec.name, wallet:rec.wallet, to:rec.to, method:rec.method, note:rec.note};
+      if (freq === 'none') { if (rule) S.recurring = S.recurring.filter(r => r !== rule); rec.recurId = ''; }
+      else if (rule && rule.freq === freq) rule.tpl = tpl;
+      else { if (rule) S.recurring = S.recurring.filter(r => r !== rule); rec.recurId = uid(); S.recurring.push({id:rec.recurId, freq, anchor:rec.date, n:1, tpl}); }
+      if (edit) S.tx[S.tx.findIndex(x => x.id === rec.id)] = rec; else S.tx.push(rec);
+      S.settings.lastWallet = rec.wallet; S.settings.onboarded = true;
+      runRecurring(); closeSheet(); commit(L('Saved', 'Disimpan') + ' ✓');
+    });
+  let removeReceipt = false;
+  const paint = () => {
+    f.querySelectorAll('#types button').forEach(b => b.classList.toggle('on', b.dataset.type === type));
+    f.querySelector('#catwrap').hidden = type === 'transfer';
+    f.querySelector('#towrap').hidden = type !== 'transfer';
+    f.querySelector('#mwrap').hidden = type === 'transfer';
+    f.querySelector('#wl').textContent = type === 'transfer' ? L('From account', 'Dari akaun') : L('Account', 'Akaun');
+    f.querySelector('#cats').innerHTML = catGrid();
+  };
+  paint();
+  f.addEventListener('click', e => {
+    const tb = e.target.closest('[data-type]'), cb = e.target.closest('[data-cat]');
+    if (tb) { type = tb.dataset.type; cat = ''; paint(); }
+    if (cb) { cat = cb.dataset.cat; paint(); }
+  });
+  if (t.receipt) rcpt('get', t.receipt).then(d => {
+    if (!d) return;
+    const p = f.querySelector('#rprev');
+    p.innerHTML = `<img alt="Receipt" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:8px"><button type="button" class="btn d sm">${L('Remove receipt', 'Buang resit')}</button>`;
+    p.firstChild.src = d; p.lastChild.onclick = () => { removeReceipt = true; p.innerHTML = ''; };
+  }).catch(() => {});
+  if (edit) {
+    f.querySelector('#dup').onclick = () => { txForm({...t, id:'', date:today(), time:nowParts().time, recurId:'', receipt:'', billId:''}); toast(L('Copy ready. Tap Save.', 'Salinan sedia. Tekan Simpan.')); };
+    f.querySelector('#del').onclick = async () => {
+      if (!await ask(L('Delete this transaction?', 'Padam transaksi ini?') + (rule ? L(' Only this entry is removed. Stop the repeat in Settings.', ' Hanya rekod ini dibuang. Henti ulangan di Tetapan.') : ''))) return;
+      S.tx = S.tx.filter(x => x.id !== t.id);
+      for (const b of S.bills) for (const [m, id] of Object.entries(b.paid)) if (id === t.id) delete b.paid[m];
+      closeSheet(); commit(L('Deleted', 'Dipadam'));
+    };
+  } else if (!t.amt) f.elements.amt.focus();
+}
+const toMin = s => +s.slice(0, 2) * 60 + +s.slice(3);
+
+function budgetForm(catId) {
+  const list = S.cats.filter(c => c.type === 'expense');
+  const first = catId || list.find(c => !S.budgets[c.id])?.id || list[0]?.id;
+  const f = sheet(L('Category budget', 'Bajet kategori'), `${field(L('Category', 'Kategori'), select('cat', list.map(c => [c.id, c.icon + ' ' + cname(c)]), first))}${field(L('Monthly limit', 'Had bulanan'), amountInput('amt', S.budgets[first]))}<p class="m">${L('The limit applies to every month.', 'Had ini terpakai setiap bulan.')}</p>${saveBtn()}${S.budgets[first] ? delBtn() : ''}`,
+    el => { const v = positive(el.amt.value); if (!v) return amtError(); S.budgets[el.cat.value] = v; closeSheet(); commit(L('Budget saved', 'Bajet disimpan')); });
+  f.elements.cat.onchange = () => { const v = S.budgets[f.elements.cat.value]; f.elements.amt.value = v ? plain(v) : ''; };
+  const d = f.querySelector('#del'); if (d) d.onclick = async () => { const id = f.elements.cat.value; if (S.budgets[id] && await ask(L('Remove this budget?', 'Buang bajet ini?'))) { delete S.budgets[id]; closeSheet(); commit(); } };
+}
+function totalForm() {
+  sheet(L('Overall monthly limit', 'Had bulanan keseluruhan'), `${amountInput('amt', S.settings.budgetTotal)}<p class="m">${L('Covers all expenses. Leave empty to use the sum of category budgets.', 'Meliputi semua belanja. Kosongkan untuk guna jumlah bajet kategori.')}</p>${saveBtn()}`,
+    el => { const v = el.amt.value.trim() ? positive(el.amt.value) : 0; if (el.amt.value.trim() && !v) return amtError(); S.settings.budgetTotal = v; closeSheet(); commit(); });
+}
+function goalForm(id) {
+  const g = S.goals.find(x => x.id === id);
+  const f = sheet(g ? L('Edit goal', 'Ubah matlamat') : L('New savings goal', 'Matlamat simpanan baharu'),
+    `${field(L('Goal name', 'Nama matlamat'), input('name', 'text', g?.name, 'maxlength="60"'))}${field(L('Target amount', 'Jumlah sasaran'), amountInput('target', g?.target, ''))}${g ? '' : field(L('Already saved (optional)', 'Sudah disimpan (pilihan)'), amountInput('cur', 0, ''))}${field(L('Target date', 'Tarikh sasaran'), input('date', 'date', g?.date || addDays(today(), 180)))}${saveBtn()}${g ? delBtn() : ''}`,
+    el => {
+      const name = el.name.value.trim(), target = positive(el.target.value);
+      if (!name) return L('Give the goal a name.', 'Beri nama matlamat.');
+      if (!target) return amtError();
+      if (!el.date.value || (!g && el.date.value <= today())) return L('Choose a future date.', 'Pilih tarikh akan datang.');
+      if (g) Object.assign(g, {name, target, date:el.date.value});
+      else {
+        const cur = el.cur.value.trim() ? positive(el.cur.value) : 0; if (el.cur.value.trim() && !cur) return amtError();
+        S.goals.push({id:uid(), name, target, date:el.date.value, history:cur ? [{id:uid(), amt:cur, date:today(), note:L('Starting amount', 'Jumlah permulaan'), wallet:''}] : []});
+      }
+      closeSheet(); commit(L('Goal saved', 'Matlamat disimpan'));
+    });
+  if (g) f.querySelector('#del').onclick = async () => { if (await ask(L('Delete this goal and its history? Money taken from accounts returns to their balances.', 'Padam matlamat dan sejarahnya? Duit dari akaun kembali ke baki akaun.'))) { S.goals = S.goals.filter(x => x !== g); closeSheet(); commit(); } };
+}
+function contribForm(gid, sign) {
+  const g = S.goals.find(x => x.id === gid);
+  sheet((sign > 0 ? L('Add to ', 'Tambah ke ') : L('Withdraw from ', 'Keluarkan dari ')) + esc(g.name),
+    `${amountInput('amt', 0)}${field(sign > 0 ? L('Take from account', 'Ambil dari akaun') : L('Return to account', 'Masukkan ke akaun'), select('wallet', [['', L('Just record it (balances unchanged)', 'Rekod sahaja (baki tak berubah)')], ...walletList()], ''))}${field(L('Date', 'Tarikh'), input('date', 'date', today()))}${field(L('Note', 'Nota'), input('note', 'text', '', 'maxlength="120"'))}${saveBtn()}`,
+    el => {
+      const v = positive(el.amt.value); if (!v) return amtError();
+      if (sign < 0 && v > saved(g)) return L('That is more than this goal holds.', 'Melebihi simpanan matlamat ini.');
+      if (!el.date.value || el.date.value > today()) return L('Date cannot be in the future.', 'Tarikh tidak boleh akan datang.');
+      g.history.push({id:uid(), amt:sign * v, date:el.date.value, note:el.note.value.trim(), wallet:el.wallet.value});
+      closeSheet(); commit(L('Savings updated', 'Simpanan dikemas kini'));
+    });
+}
+function goalView(id) {
+  const g = S.goals.find(x => x.id === id);
+  const f = sheet(esc(g.name), `<div class="card">${g.history.length ? [...g.history].sort((a, b) => b.date.localeCompare(a.date)).map(h => `<div class="row"><span class="grow"><div><b>${h.amt > 0 ? L('Added', 'Ditambah') : L('Withdrawn', 'Dikeluarkan')}</b></div><div class="m">${fmtDate(h.date)}${h.wallet ? ' · ' + esc(walletOf(h.wallet).name) : ''}${h.note ? ' · ' + esc(h.note) : ''}</div></span><b class="amt ${h.amt > 0 ? 'in' : 'out'}">${money(h.amt)}</b><button type="button" class="out" data-h="${h.id}" aria-label="Delete entry">🗑</button></div>`).join('') : empty('📭', L('No contributions yet', 'Belum ada simpanan'))}</div><button type="button" class="btn s" data-a="goal" data-id="${g.id}">${L('Edit goal', 'Ubah matlamat')}</button>`);
+  f.addEventListener('click', async e => {
+    const b = e.target.closest('[data-h]');
+    if (b && await ask(L('Delete this entry?', 'Padam rekod ini?'))) { g.history = g.history.filter(h => h.id !== b.dataset.h); commit(); goalView(id); }
+  });
+}
+function walletsView() {
+  const b = balances();
+  sheet(L('Accounts', 'Akaun'), `<div class="card">${S.wallets.map(w => `<button type="button" class="row" data-a="wallet" data-id="${w.id}"><span class="ico">${WALLET_ICONS[w.type]}</span><span class="grow"><div><b>${esc(w.name)}</b></div><div class="m">${L('Tap to edit', 'Tekan untuk ubah')}</div></span><b class="amt">${money(b[w.id])}</b></button>`).join('')}<div class="row"><b class="grow">${L('Combined', 'Jumlah')}</b><b>${money(totalBalance())}</b></div></div><div class="btns"><button type="button" class="btn" data-a="wallet">+ ${L('Add account', 'Tambah akaun')}</button><button type="button" class="btn s" data-a="transfer">↔ ${L('Transfer', 'Pindah')}</button></div>`);
+}
+function walletForm(id) {
+  const w = S.wallets.find(x => x.id === id), cur = w ? balances()[w.id] : 0;
+  const f = sheet(w ? L('Edit account', 'Ubah akaun') : L('New account', 'Akaun baharu'),
+    `${field(L('Name', 'Nama'), input('name', 'text', w?.name, 'maxlength="40"'))}${field(L('Type', 'Jenis'), select('type', [['bank', 'Bank'], ['ewallet', 'eWallet'], ['cash', L('Cash', 'Tunai')]], w?.type))}${field(L('Balance right now', 'Baki sekarang'), `<input name="bal" inputmode="decimal" value="${plain(cur)}">`)}<p class="m">${L('Never enter account numbers or passwords. A name is enough.', 'Jangan masukkan nombor akaun atau kata laluan. Nama sahaja cukup.')}</p>${saveBtn()}${w ? delBtn() : ''}`,
+    el => {
+      const name = el.name.value.trim(), bal = parseAmt(el.bal.value || '0');
+      if (!name) return L('Enter a name.', 'Masukkan nama.');
+      if (S.wallets.some(x => x !== w && x.name.toLowerCase() === name.toLowerCase())) return L('An account with this name exists.', 'Nama akaun sudah wujud.');
+      if (isNaN(bal)) return L('Enter a valid balance.', 'Masukkan baki yang sah.');
+      if (w) { w.name = name; w.type = el.type.value; w.opening += bal - cur; } else S.wallets.push({id:uid(), name, type:el.type.value, opening:bal});
+      S.settings.onboarded = true; commit(L('Account saved', 'Akaun disimpan')); walletsView();
+    });
+  if (w) f.querySelector('#del').onclick = async () => {
+    const used = S.tx.some(t => t.wallet === w.id || t.to === w.id) || S.goals.some(g => g.history.some(h => h.wallet === w.id)) || S.bills.some(b => b.wallet === w.id) || S.recurring.some(r => r.tpl.wallet === w.id || r.tpl.to === w.id);
+    if (used) return void (f.querySelector('.err').textContent = L('This account has records, so it cannot be deleted. Rename it instead.', 'Akaun ini ada rekod, jadi tak boleh dipadam. Tukar nama sahaja.'));
+    if (S.wallets.length === 1) return void (f.querySelector('.err').textContent = L('Keep at least one account.', 'Simpan sekurang-kurangnya satu akaun.'));
+    if (await ask(L('Delete this account?', 'Padam akaun ini?'))) { S.wallets = S.wallets.filter(x => x !== w); if (S.settings.lastWallet === w.id) S.settings.lastWallet = S.wallets[0].id; commit(); walletsView(); }
+  };
+}
+function catsView() {
+  sheet(L('Categories', 'Kategori'), ['expense', 'income'].map(t => `<h2>${t === 'expense' ? L('Expense', 'Belanja') : L('Income', 'Pendapatan')}</h2><div class="card">${S.cats.filter(c => c.type === t).map(c => `<button type="button" class="row" data-a="cat" data-id="${c.id}"><span class="ico" style="background:${c.color}22">${esc(c.icon)}</span><span class="grow">${esc(cname(c))}</span>✎</button>`).join('')}</div>`).join('') + `<button type="button" class="btn" data-a="cat">+ ${L('New category', 'Kategori baharu')}</button>`);
+}
+function catForm(id) {
+  const c = S.cats.find(x => x.id === id);
+  const f = sheet(c ? L('Edit category', 'Ubah kategori') : L('New category', 'Kategori baharu'),
+    `${field(L('Name', 'Nama'), input('name', 'text', c ? cname(c) : '', 'maxlength="40"'))}${c ? '' : field(L('Type', 'Jenis'), select('type', [['expense', L('Expense', 'Belanja')], ['income', L('Income', 'Pendapatan')]], 'expense'))}<div class="g2" style="margin:0">${field(L('Icon (emoji)', 'Ikon (emoji)'), input('icon', 'text', c?.icon || '🏷️', 'maxlength="8"'))}${field(L('Colour', 'Warna'), input('color', 'color', c?.color || '#6366f1'))}</div>${saveBtn()}${c && !['other', 'otherin'].includes(c.id) ? delBtn() : ''}`,
+    el => {
+      const name = el.name.value.trim(), type = c ? c.type : el.type.value;
+      if (!name) return L('Enter a name.', 'Masukkan nama.');
+      if (S.cats.some(x => x !== c && x.type === type && cname(x).toLowerCase() === name.toLowerCase())) return L('That category already exists.', 'Kategori sudah wujud.');
+      const v = {icon:el.icon.value.trim() || '🏷️', color:el.color.value};
+      if (c) { if (name !== cname(c)) { c.en = name; c.ms = name; } Object.assign(c, v); } else S.cats.push({id:uid(), en:name, ms:name, type, ...v});
+      commit(L('Category saved', 'Kategori disimpan')); catsView();
+    });
+  const d = f.querySelector('#del'); if (d) d.onclick = async () => {
+    const to = c.type === 'income' ? 'otherin' : 'other';
+    if (!await ask(L(`Delete "${cname(c)}"? Its records move to "${cname(catOf(to))}" and its budget is removed.`, `Padam "${cname(c)}"? Rekodnya dipindah ke "${cname(catOf(to))}" dan bajetnya dibuang.`))) return;
+    for (const x of [...S.tx, ...S.recurring.map(r => r.tpl), ...S.bills]) if (x.cat === c.id) x.cat = to;
+    delete S.budgets[c.id]; S.cats = S.cats.filter(x => x !== c); commit(); catsView();
+  };
+}
+const BILL_TYPES = () => [['internet', 'Internet'], ['phone', L('Phone', 'Telefon')], ['rent', L('Rent', 'Sewa')], ['insurance', L('Insurance', 'Insurans')], ['subscription', L('Subscription', 'Langganan')], ['installment', L('Installment', 'Ansuran')], ['other', L('Other', 'Lain-lain')]];
+function billsView() {
+  const l = billList();
+  sheet(L('Bills & recurring payments', 'Bil & bayaran berulang'), `<div class="card">${l.length ? l.map(billRow).join('') : empty('📅', L('No bills yet', 'Belum ada bil'))}</div><button type="button" class="btn" data-a="bill">+ ${L('Add bill', 'Tambah bil')}</button>${S.bills.length ? `<div class="btns"><button type="button" class="btn s" data-a="ics">📆 ${L('Add reminders to phone calendar', 'Tambah peringatan ke kalendar')}</button></div>` : ''}`);
+  $('#sheet').dataset.bills = 1;
+}
+function billForm(id) {
+  const b = S.bills.find(x => x.id === id);
+  const f = sheet(b ? L('Edit bill', 'Ubah bil') : L('New bill', 'Bil baharu'),
+    `${field(L('Name', 'Nama'), input('name', 'text', b?.name, 'maxlength="60"'))}${field(L('Amount', 'Jumlah'), amountInput('amt', b?.amt, ''))}<div class="g2" style="margin:0">${field(L('Type', 'Jenis'), select('type', BILL_TYPES(), b?.type))}${field(L('First due date', 'Tarikh bayar pertama'), input('start', 'date', b?.start || today()))}${field(L('Schedule', 'Jadual'), select('repeat', [['monthly', L('Monthly', 'Bulanan')], ['once', L('One time', 'Sekali')]], b?.repeat))}${field(L('No. of months (blank = ongoing)', 'Bilangan bulan (kosong = berterusan)'), input('months', 'number', b?.months || '', 'min="1" max="600" inputmode="numeric"'))}${field(L('Pay from', 'Bayar dari'), select('wallet', walletList(), b?.wallet || S.settings.lastWallet))}${field(L('Category', 'Kategori'), select('cat', S.cats.filter(c => c.type === 'expense').map(c => [c.id, cname(c)]), b?.cat || 'bills'))}</div>${saveBtn()}${b ? delBtn() : ''}`,
+    el => {
+      const name = el.name.value.trim(), amt = positive(el.amt.value), months = el.months.value ? Number(el.months.value) : 0;
+      if (!name) return L('Enter a name.', 'Masukkan nama.');
+      if (!amt) return amtError();
+      if (!el.start.value) return L('Choose a due date.', 'Pilih tarikh.');
+      if (el.months.value && !(Number.isInteger(months) && months >= 1 && months <= 600)) return L('Months must be 1 to 600.', 'Bulan mesti 1 hingga 600.');
+      const v = {name, amt, type:el.type.value, start:el.start.value, repeat:el.repeat.value, months, wallet:el.wallet.value, cat:el.cat.value};
+      if (b) Object.assign(b, v); else S.bills.push({id:uid(), ...v, paid:{}});
+      commit(L('Bill saved', 'Bil disimpan')); billsView();
+    });
+  if (b) f.querySelector('#del').onclick = async () => { if (await ask(L('Delete this bill? Payments already recorded stay.', 'Padam bil ini? Bayaran yang direkod kekal.'))) { S.bills = S.bills.filter(x => x !== b); commit(); billsView(); } };
+}
+async function pay(key) {
+  const [id, m] = key.split('|'), b = S.bills.find(x => x.id === id), inSheet = !!$('#sheet')?.dataset.bills;
+  if (b.paid[m]) {
+    if (!await ask(L('Mark as unpaid and remove the recorded expense?', 'Tanda belum bayar dan buang rekod belanja?'), L('Mark unpaid', 'Belum bayar'))) return;
+    S.tx = S.tx.filter(t => t.id !== b.paid[m]); delete b.paid[m];
+  } else {
+    if (!await ask(L(`Record ${rm(b.amt)} for ${b.name} as paid from ${walletOf(b.wallet).name}?`, `Rekod ${rm(b.amt)} untuk ${b.name} dibayar dari ${walletOf(b.wallet).name}?`), L('Mark paid', 'Tanda dibayar'))) return;
+    if (b.paid[m]) return;
+    const n = nowParts(), t = {id:uid(), type:'expense', amt:b.amt, date:n.date, time:n.time, cat:b.cat, name:b.name, wallet:b.wallet, to:'', method:'transfer', note:L('Bill payment', 'Bayaran bil') + ' ' + monthName(m, true), receipt:'', recurId:'', billId:b.id, created:Date.now()};
+    S.tx.push(t); b.paid[m] = t.id;
+  }
+  commit(); if (inSheet) billsView();
+}
+
+/* PIN + biometric screen lock */
+async function hashPin(pin, salt) {
+  if (!crypto.subtle) throw new Error(L('PIN lock needs a secure (https) page.', 'Kunci PIN perlu halaman https.'));
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:new TextEncoder().encode(salt), iterations:150000}, k, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function bioCheck() {
+  await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), allowCredentials:[{type:'public-key', id:unb64(S.settings.bio)}], userVerification:'required', timeout:60000}});
+}
+let fails = 0, waitUntil = 0;
+function lock() {
+  if (!S.settings.pin || $('#lock')) return;
+  closeSheet();
+  const d = document.createElement('div'); d.id = 'lock';
+  d.innerHTML = `<form novalidate><div style="font-size:44px">🔒</div><h1>FinTrack MY</h1><input type="password" inputmode="numeric" maxlength="6" aria-label="PIN" autocomplete="off" placeholder="PIN"><button class="btn">${L('Unlock', 'Buka')}</button>${S.settings.bio ? `<button type="button" class="btn s" style="margin-top:8px" id="bio">👆 ${L('Use fingerprint / face', 'Guna cap jari / muka')}</button>` : ''}<p class="err"></p><button type="button" class="btn d sm" id="forgot">${L('Forgot PIN?', 'Lupa PIN?')}</button></form>`;
+  document.body.append(d); $('#app').hidden = $('nav').hidden = $('#fab').hidden = true;
+  const open = () => { fails = 0; d.remove(); $('#app').hidden = $('nav').hidden = $('#fab').hidden = false; };
+  const err = d.querySelector('.err'), inp = d.querySelector('input');
+  d.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    if (Date.now() < waitUntil) return void (err.textContent = L('Too many tries. Wait 30 seconds.', 'Terlalu banyak cubaan. Tunggu 30 saat.'));
+    if (await hashPin(inp.value, S.settings.pin.salt) === S.settings.pin.hash) open();
+    else { inp.value = ''; err.textContent = L('Wrong PIN', 'PIN salah'); if (++fails >= 5) { waitUntil = Date.now() + 30000; fails = 0; } }
+  };
+  const bio = d.querySelector('#bio'); if (bio) bio.onclick = () => bioCheck().then(open).catch(() => err.textContent = L('Biometric check failed. Use your PIN.', 'Biometrik gagal. Guna PIN.'));
+  d.querySelector('#forgot').onclick = async () => {
+    if (await ask(L('The only way past a forgotten PIN is to erase all data on this device. Erase now?', 'Satu-satunya cara ialah padam semua data pada peranti ini. Padam sekarang?'), L('Erase everything', 'Padam semua'))) { await erase(); open(); }
+  };
+}
+async function erase() { S = defaults(); try { await rcpt('clear'); } catch (e) {} save(); render(); }
+function pinForm() {
+  const has = !!S.settings.pin;
+  const f = sheet(L('App lock', 'Kunci aplikasi'), `${has ? field(L('Current PIN', 'PIN semasa'), input('old', 'password', '', 'inputmode="numeric" maxlength="6"')) : ''}${field(has ? L('New PIN (4–6 digits)', 'PIN baharu (4–6 digit)') : L('PIN (4–6 digits)', 'PIN (4–6 digit)'), input('a', 'password', '', 'inputmode="numeric" maxlength="6"'))}${field(L('Repeat PIN', 'Ulang PIN'), input('b', 'password', '', 'inputmode="numeric" maxlength="6"'))}<p class="m">${L('This locks the screen. It does not encrypt stored data.', 'Ini mengunci skrin sahaja. Data tidak disulitkan.')}</p>${saveBtn(L('Set PIN', 'Tetapkan PIN'))}${has ? `<button type="button" class="btn s" id="bion" style="margin-top:8px">${S.settings.bio ? L('Turn off biometric', 'Matikan biometrik') : L('Turn on fingerprint / face', 'Aktifkan cap jari / muka')}</button><button type="button" class="btn d" id="off">${L('Remove lock', 'Buang kunci')}</button>` : ''}`,
+    async el => {
+      if (has && await hashPin(el.old.value, S.settings.pin.salt) !== S.settings.pin.hash) return L('Current PIN is wrong.', 'PIN semasa salah.');
+      if (!/^\d{4,6}$/.test(el.a.value)) return L('PIN must be 4 to 6 digits.', 'PIN mesti 4 hingga 6 digit.');
+      if (el.a.value !== el.b.value) return L('PINs do not match.', 'PIN tidak sama.');
+      const salt = uid() + uid(); S.settings.pin = {salt, hash:await hashPin(el.a.value, salt)}; closeSheet(); commit(L('PIN set', 'PIN ditetapkan'));
+    });
+  const verify = async () => { const ok = await hashPin(f.elements.old.value, S.settings.pin.salt) === S.settings.pin.hash; if (!ok) f.querySelector('.err').textContent = L('Enter your current PIN first.', 'Masukkan PIN semasa dahulu.'); return ok; };
+  const off = f.querySelector('#off'); if (off) off.onclick = async () => { if (await verify()) { S.settings.pin = S.settings.bio = null; closeSheet(); commit(L('Lock removed', 'Kunci dibuang')); } };
+  const bion = f.querySelector('#bion'); if (bion) bion.onclick = async () => {
+    if (!await verify()) return;
+    if (S.settings.bio) { S.settings.bio = null; closeSheet(); return commit(); }
+    try {
+      const c = await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), rp:{name:'FinTrack MY'}, user:{id:crypto.getRandomValues(new Uint8Array(16)), name:'fintrack', displayName:'FinTrack MY'}, pubKeyCredParams:[{type:'public-key', alg:-7}, {type:'public-key', alg:-257}], authenticatorSelection:{authenticatorAttachment:'platform', userVerification:'required'}, timeout:60000}});
+      S.settings.bio = b64(c.rawId); closeSheet(); commit(L('Biometric unlock on', 'Biometrik aktif'));
+    } catch (e) { f.querySelector('.err').textContent = L('Biometrics are not available here. It works when the app is hosted on your own https address. Your PIN still works.', 'Biometrik tiada di sini. Ia berfungsi bila app dihoskan di alamat https sendiri. PIN tetap berfungsi.'); }
+  };
+}
+function settingsView() {
+  const s = S.settings, sel = (k, label, list) => field(label, `<select data-s="${k}">${opts(list, String(s[k]))}</select>`);
+  const onoff = [['true', L('On', 'Hidup')], ['false', L('Off', 'Mati')]];
+  const last = s.lastBackup ? fmtDate(iso(new Date(s.lastBackup + 288e5))) : L('never', 'belum pernah');
+  const btn = (a, l) => `<button type="button" class="row" data-a="${a}"><span class="grow">${l}</span>›</button>`;
+  const f = sheet(L('Settings', 'Tetapan'), `<div class="card">${sel('lang', L('Language', 'Bahasa'), [['en', 'English'], ['ms', 'Bahasa Melayu']])}${sel('theme', L('Theme', 'Tema'), [['auto', L('Follow phone', 'Ikut telefon')], ['light', L('Light', 'Cerah')], ['dark', L('Dark', 'Gelap')]])}${sel('currency', L('Currency (label only, no conversion)', 'Mata wang (label sahaja)'), ['RM', 'SGD', 'USD', 'EUR', 'GBP', 'IDR', 'THB', 'BND'].map(x => [x, x === 'RM' ? 'RM (MYR)' : x]))}${sel('dateFmt', L('Date format', 'Format tarikh'), [['DD/MM/YYYY', 'DD/MM/YYYY'], ['MM/DD/YYYY', 'MM/DD/YYYY'], ['YYYY-MM-DD', 'YYYY-MM-DD']])}${sel('tz', L('Country / time zone', 'Negara / zon masa'), [['Asia/Kuala_Lumpur', 'Malaysia (Asia/Kuala_Lumpur)'], ['Asia/Singapore', 'Singapore'], ['Asia/Jakarta', 'Indonesia (Jakarta)'], ['Asia/Bangkok', 'Thailand'], ['Europe/London', 'London'], ['America/New_York', 'New York']])}</div>
+  <div class="card">${btn('wallets', '👛 ' + L('Accounts & balances', 'Akaun & baki'))}${btn('cats', '🏷️ ' + L('Categories', 'Kategori'))}${btn('total', '🎛️ ' + L('Monthly budget', 'Bajet bulanan'))}${btn('bills', '📅 ' + L('Bills', 'Bil'))}${btn('recur', '🔁 ' + L('Repeating transactions', 'Transaksi berulang'))}</div>
+  <div class="card"><h3>${L('Reminders', 'Peringatan')}</h3>${sel('reminders', L('Budget alerts & bill reminders', 'Amaran bajet & peringatan bil'), onoff)}${sel('remindDays', L('Remind me about bills', 'Ingatkan bil'), [0, 1, 3, 7, 14].map(n => [String(n), L(`${n} days before`, `${n} hari sebelum`)]))}${sel('daily', L('"Nothing recorded today" note', 'Nota "belum rekod hari ini"'), onoff)}<button type="button" class="btn s sm" data-a="perm" style="margin-top:10px">${L('Allow phone notifications', 'Benarkan notifikasi')}</button><p class="m">${L('Alerts show while the app is open. For alerts when it is closed, add bills to your calendar.', 'Amaran muncul semasa app dibuka. Untuk peringatan bila ditutup, tambah bil ke kalendar.')}</p></div>
+  <div class="card"><h3>${L('Backup & data', 'Backup & data')}</h3><p class="m">${L('Data is stored on this device. Last backup', 'Data disimpan pada peranti ini. Backup terakhir')}: ${last}</p>${btn('backup', '⬇️ ' + L('Back up everything', 'Backup semua'))}<label class="row">⬆️ ${L('Restore backup', 'Pulihkan backup')}<input type="file" accept=".json,application/json" data-file="restore" hidden></label>${btn('csvall', '📄 ' + L('Export CSV', 'Eksport CSV'))}<label class="row">📥 ${L('Import CSV', 'Import CSV')}<input type="file" accept=".csv,text/csv" data-file="csv" hidden></label><div id="cloudbox" hidden>${sel('cloud', L('Private cloud copy (your Claude account, no receipts)', 'Salinan awan peribadi (akaun Claude, tanpa resit)'), onoff)}${btn('cloudget', '☁️ ' + L('Restore from cloud copy', 'Pulihkan dari awan'))}</div></div>
+  <div class="card">${btn('pin', '🔒 ' + L('PIN / biometric lock', 'Kunci PIN / biometrik') + (s.pin ? ' ✓' : ''))}<button type="button" class="row out" data-a="erase">🗑 ${L('Erase all data', 'Padam semua data')}</button></div><p class="m" style="text-align:center">FinTrack MY · Track. Budget. Save.<br>${L('No bank connection. Never asks for banking passwords.', 'Tiada sambungan bank. Tidak minta kata laluan bank.')}</p>`);
+  $('#sheet').dataset.settings = 1;
+  cloudRef().then(r => { if (r) f.querySelector('#cloudbox').hidden = false; }).catch(() => {});
+}
+function recurView() {
+  sheet(L('Repeating transactions', 'Transaksi berulang'), `<div class="card">${S.recurring.length ? S.recurring.map(r => `<div class="row"><span class="grow"><div><b>${esc(r.tpl.name)}</b> <span class="m">${money(r.tpl.amt)}</span></div><div class="m">${L(r.freq, {daily:'harian', weekly:'mingguan', monthly:'bulanan', yearly:'tahunan'}[r.freq])} · ${L('next', 'seterusnya')} ${fmtDate(occurrence(r, r.n))}</div></span><button type="button" class="pill r" data-a="stop" data-id="${r.id}">${L('Stop', 'Henti')}</button></div>`).join('') : empty('🔁', L('Set "Repeat" on a transaction to see it here.', 'Tetapkan "Berulang" pada transaksi.'))}</div>`);
+}
+
+const TABS = [['home', 'Home', 'Utama', '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'], ['tx', 'Transactions', 'Transaksi', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'], ['budget', 'Budget', 'Bajet', '<path d="M12 3a9 9 0 1 0 9 9h-9z M15 3.500a9 9 0 0 1 5.500 5.500H15z"/>'], ['save', 'Savings', 'Simpanan', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'], ['reports', 'Reports', 'Laporan', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
+const VIEWS = {home:vHome, tx:vTx, budget:vBudget, save:vSave, reports:vReports};
+const mq = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() { const t = S.settings.theme; document.documentElement.dataset.theme = t === 'auto' ? (mq.matches ? 'dark' : 'light') : t; document.documentElement.lang = S.settings.lang; }
+function render() {
+  applyTheme();
+  const t = TABS.find(x => x[0] === UI.tab);
+  let body;
+  try { body = VIEWS[UI.tab](); } catch (e) { console.error(e); body = `<div class="card out">${L('This screen failed to load. Back up your data from Settings.', 'Paparan gagal dimuat. Backup data di Tetapan.')}</div>`; }
+  $('#app').innerHTML = `<header><h1>${UI.tab === 'home' ? 'FinTrack MY<small>TRACK. BUDGET. SAVE.</small>' : L(t[1], t[2])}</h1><button class="ib" data-a="hide" aria-label="${L('Show or hide amounts', 'Tunjuk atau sorok jumlah')}">${S.settings.hide ? '🙈' : '👁️'}</button><button class="ib" data-a="settings" aria-label="${L('Settings', 'Tetapan')}">⚙️</button></header><div class="view">${body}</div>`;
+  $('#app').querySelectorAll('.chart').forEach(c => c.scrollLeft = c.scrollWidth);
+  $('nav').innerHTML = TABS.map(x => `<button data-a="tab" data-id="${x[0]}" class="${x[0] === UI.tab ? 'on' : ''}"><svg viewBox="0 0 24 24">${x[3]}</svg>${L(x[1], x[2])}</button>`).join('');
+}
+const go = tab => { UI.tab = tab; closeSheet(); render(); scrollTo(0, 0); };
+const ACT = {
+  tab:go, add:() => txForm(), transfer:() => txForm(null, 'transfer'), tx:id => txForm(S.tx.find(t => t.id === id)), close:closeSheet,
+  hide:() => { S.settings.hide = !S.settings.hide; save(); render(); }, dismiss:() => { S.settings.onboarded = true; commit(); },
+  settings:settingsView, wallets:walletsView, wallet:walletForm, cats:catsView, cat:catForm, budget:budgetForm, total:totalForm,
+  goal:goalForm, goalview:goalView, contrib:k => { const [g, s] = k.split('|'); contribForm(g, +s); }, bills:billsView, bill:billForm, pay, recur:recurView, pin:pinForm,
+  stop:async id => { if (await ask(L('Stop repeating? Past records stay.', 'Henti ulangan? Rekod lama kekal.'), L('Stop', 'Henti'))) { S.recurring = S.recurring.filter(r => r.id !== id); commit(); recurView(); } },
+  alltx:() => { clearFilters(); go('tx'); }, clearf:() => { clearFilters(); render(); }, ftype:v => { UI.fType = v; render(); }, more:() => { UI.limit += 100; $('#txlist').innerHTML = txList(); },
+  month:d => { UI.month = addMonths(UI.month, +d); render(); }, range:v => { if (v === 'custom' && !UI.from) [UI.from, UI.to] = reportRange(); UI.range = v; render(); },
+  pdf:exportPDF, csvr:() => { const [a, b] = reportRange(); saveFile(`fintrack-${a}-to-${b}.csv`, toCSV(sorted(S.tx.filter(t => t.date >= a && t.date <= b))), 'text/csv'); },
+  csvall:() => saveFile(`fintrack-all-${today()}.csv`, toCSV(sorted(S.tx)), 'text/csv'), backup:exportBackup, ics:billsICS,
+  perm:async () => { try { const p = await Notification.requestPermission(); toast(p === 'granted' ? L('Notifications on', 'Notifikasi aktif') : L('Not allowed here. In-app alerts still work.', 'Tidak dibenarkan. Amaran dalam app tetap ada.')); } catch (e) { toast(L('Notifications are not supported here.', 'Notifikasi tidak disokong di sini.')); } },
+  erase:async () => { if (await ask(L('Erase ALL data on this device? Back up first. This cannot be undone.', 'Padam SEMUA data pada peranti ini? Backup dahulu. Tidak boleh dibatalkan.'), L('Erase', 'Padam'))) { await erase(); closeSheet(); toast(L('All data erased', 'Semua data dipadam')); } },
+  cloudget:async () => { try { const d = await cloudPull(); if (!d) return toast(L('No cloud copy found.', 'Tiada salinan awan.')); if (await ask(L(`Replace data on this device with the cloud copy (${d.tx.length} transactions)?`, `Ganti data dengan salinan awan (${d.tx.length} transaksi)?`), L('Restore', 'Pulihkan'))) { const k = {pin:S.settings.pin, bio:S.settings.bio}; S = d; Object.assign(S.settings, k); save(); closeSheet(); render(); } } catch (e) { toast(L('Could not read the cloud copy.', 'Gagal baca salinan awan.')); } }
+};
+function clearFilters() { Object.assign(UI, {q:'', fType:'all', fCat:'', fWallet:'', fFrom:'', fTo:'', limit:60}); }
+document.addEventListener('click', e => {
+  const tip = e.target.closest('[data-tip]');
+  if (tip) { const box = tip.closest('.card'); const t = box?.querySelector('.tip'); if (t) t.textContent = tip.dataset.tip; return; }
+  const el = e.target.closest('[data-a]');
+  if (el && ACT[el.dataset.a]) { e.preventDefault(); ACT[el.dataset.a](el.dataset.id); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { UI.q = e.target.value; $('#txlist').innerHTML = txList(); } });
+document.addEventListener('change', async e => {
+  const el = e.target;
+  if (el.dataset.s === 'cloud' && el.value === 'true') {
+    try {
+      const r = await cloudRef(), meta = r && (await r.db.doc(`${r.col}/meta`).get()).data();
+      if (meta && meta.count > S.tx.length && !await ask(L(`The cloud copy has ${meta.count} transactions, this device has ${S.tx.length}. Overwrite the cloud copy? Choose Cancel, then "Restore from cloud copy" to keep it.`, `Salinan awan ada ${meta.count} transaksi, peranti ini ${S.tx.length}. Ganti salinan awan? Tekan Batal, kemudian "Pulihkan dari awan" untuk kekalkannya.`), L('Overwrite', 'Ganti'))) return settingsView();
+    } catch (e) { toast(L('Cloud is unavailable right now.', 'Awan tidak tersedia sekarang.')); return settingsView(); }
+  }
+  if (el.dataset.f) { UI[el.dataset.f] = el.value; render(); }
+  else if (el.dataset.s) {
+    const k = el.dataset.s, v = el.value;
+    S.settings[k] = v === 'true' ? true : v === 'false' ? false : k === 'remindDays' ? +v : v;
+    runRecurring(); save(); render(); settingsView();
+  } else if (el.dataset.file && el.files[0]) {
+    const file = el.files[0];
+    try {
+      if (file.size > 60e6) throw new Error(L('File is too large.', 'Fail terlalu besar.'));
+      const text = await file.text();
+      if (el.dataset.file === 'restore') { if (await restoreBackup(text)) { closeSheet(); render(); toast(L('Backup restored', 'Backup dipulihkan')); } }
+      else { const before = JSON.stringify(S); try { const r = importCSV(text); closeSheet(); commit(L(`Imported ${r.added}, skipped ${r.dup} duplicates, ${r.bad} invalid`, `Import ${r.added}, langkau ${r.dup} pendua, ${r.bad} tidak sah`)); } catch (err) { S = JSON.parse(before); throw err; } }
+    } catch (err) { toast(err instanceof SyntaxError || err.message === 'bad data' ? L('That file is damaged or not a backup.', 'Fail rosak atau bukan backup.') : err.message); }
+    el.value = '';
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+mq.addEventListener('change', applyTheme);
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else { if (hiddenAt && Date.now() - hiddenAt > 30000) lock(); if (runRecurring()) commit(); else if (!$('#sheet') && !$('#lock')) render(); }
+});
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = sanitize(JSON.parse(e.newValue)); closeSheet(); render(); } catch (_) {} } });
+
+load();
+UI.month = today().slice(0, 7);
+const made = runRecurring();
+if (made) save();
+render(); lock(); checkAlerts(); save();
+if (made) toast(L(`${made} repeating transaction(s) added`, `${made} transaksi berulang ditambah`));
+try { navigator.storage?.persist?.(); } catch (e) {}
+if (window.FINTRACK_PWA && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script></body></html>
